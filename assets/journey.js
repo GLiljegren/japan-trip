@@ -2,6 +2,14 @@
 const $=id=>document.getElementById(id),format=JapanItinerary,journey=$('journey'),camera=$('camera'),price=$('price-input'),panel=$('budget'),open=$('open-budget');
 let trip,timeline,mapStops=[],memories=[],routes=[],lengths=[],buttons=[],current=-1,frame=0,panelMode='budget',savedOverflow=null,panelMotion=0;
 const cityLabels=new Map();
+const scrollHint=$('scroll-hint');
+let hintOpeningOffset=null;
+function updateScrollHint(offset) {
+  const nearStart=offset<=innerHeight*.4;
+  if(hintOpeningOffset!==null && Math.abs(offset-hintOpeningOffset)>innerHeight*.25)hintOpeningOffset=null;
+  const hidden=String(!nearStart && hintOpeningOffset===null);
+  if(scrollHint.getAttribute('aria-hidden')!==hidden)scrollHint.setAttribute('aria-hidden',hidden);
+}
 function detailRegion(stop) {
   const point=stop?.coordinates;
   if(!point) return null;
@@ -69,7 +77,35 @@ function load(data){trip=format.parse(data);
    }
    trip.revision=JAPAN_DEFAULT_ITINERARY.revision;
  }
- for(const person of trip.party || []) if(person.label==='Hennes mamma') person.label='Mamma';
+ const arrival=trip.postcards?.find(c=>c.kind==='arrival' && c.origin==='Sverige' && c.stopId==='tokyo-ginza' && c.date==='2026-12-17');
+ if(arrival && trip.revision===JAPAN_DEFAULT_ITINERARY.revision) {
+   const latest=JapanPostcards.intro(JAPAN_DEFAULT_ITINERARY);
+   arrival.departureDate ??= latest.departureDate;
+   arrival.hongkongScenes ??= latest.hongkongScenes;
+   if(arrival.hongkongNote==="Vi provar dim sum i Hongkong. Gustaf äter på en cha chaan teng (茶餐廳) med sin kantonesisklärare, och vi äter middag med Rebeccas kompisar. När vi träffar familjen ansluter Mamma till resan." || arrival.hongkongNote==null || arrival.hongkongNote==='I Hongkong möter vi Mamma och provar dim sum och andra lokala rätter tillsammans. Gustaf äter också på en cha chaan teng (茶餐廳) med sin kantonesisklärare.' || arrival.hongkongNote==='I Hongkong möter vi Mamma och provar dim sum och andra lokala rätter tillsammans.') {
+     arrival.hongkongNote=latest.hongkongNote;
+   }
+   const family=arrival.hongkongScenes.find(m=>m.scene==='hongkong-family');
+   if(family?.caption==='Vi träffar Rebeccas syster, hennes man och deras tvååring tillsammans med Mamma.')family.caption=latest.hongkongScenes.find(m=>m.scene==='hongkong-family').caption;
+   if(arrival.caption==='Gustaf och Rebecca flyger från Sverige den 13 december. I Hongkong möter vi Mamma och provar dim sum och andra lokala rätter tillsammans. Den 17 december landar vi alla tre på Narita kl. 15.10.' || arrival.caption==='Gustaf och Rebecca flyger från Sverige till Hongkong. Där möter de Mamma och alla tre fortsätter till Tokyo. Landning på Narita den 17 december kl. 15.10.') arrival.caption=latest.caption;
+ }
+ if(trip.stops[0].id==='tokyo-ginza' && trip.party?.some(person=>/^(?:Hennes mamma|Mamma|Rebecca's Mamma)$/i.test(person.label))) {
+   // Old copies also use the display name to decide who joins in Hong Kong.
+   const rename=text=>text.replace(/Rebecca['’]s Mamma|Hennes mamma|\bMamma\b/gi,"Rebecca's Mamma");
+   function updateCopy(item,keys) {
+     for(const key of keys)if(typeof item[key]==='string')item[key]=rename(item[key]);
+   }
+   for(const person of trip.party)updateCopy(person,['label']);
+   for(const card of trip.postcards || []) {
+     updateCopy(card,['title','caption','hongkongNote']);
+     if(card.joiningInHongkong)card.joiningInHongkong=card.joiningInHongkong.map(rename);
+     for(const moment of card.hongkongScenes || [])updateCopy(moment,['title','caption']);
+   }
+   for(const stop of trip.stops) {
+     updateCopy(stop,['highlight','notes']);
+     for(const item of [...stop.activities,...stop.restaurants,...(stop.mapScenes || [])])updateCopy(item,['title','name','notes','caption']);
+   }
+ }
  const finalStay=trip.stops.find(s=>s.id==='tokyo-ningyocho' && s.hotel.name==='APA Hotel Ningyocho Ekihigashi');
  if(finalStay && !finalStay.hotel.photo) finalStay.hotel.photo=JAPAN_DEFAULT_ITINERARY.stops.find(s=>s.id===finalStay.id).hotel.photo;
  mapStops=format.routeStops(trip);memories=JapanPostcards.memories(trip);JapanTravelScenes.configure(trip,mapStops,queue);current=-1;camera.querySelectorAll('.route-base,.route-drawn,.city-marker,:scope > .city-dot,:scope > .city-label').forEach(node=>node.remove());routes=[];
@@ -89,7 +125,7 @@ function load(data){trip=format.parse(data);
     cityLabels.set(key,{group,label,x,y,dy,regional});
   }
   lengths=routes.map(path=>path.getTotalLength());routes.forEach((path,i)=>{path.style.strokeDasharray=lengths[i];path.style.strokeDashoffset=lengths[i]});const steps=document.querySelector('.steps');steps.replaceChildren();buttons=mapStops.map((s,i)=>{const button=document.createElement('button');button.type='button';button.textContent=dateText(s.startDate)+' · '+s.city.toUpperCase()+(s.returning?' ↩':'');button.addEventListener('click',()=>scrollToPosition(timeline.stopPosition(i),matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'));steps.append(button);return button});
-  document.querySelector('.brand').textContent=trip.title.toUpperCase();document.querySelector('.top-date').textContent=dateText(mapStops[0].startDate)+'—'+dateText(mapStops.at(-1).endDate);document.querySelector('.panel-foot').firstChild.textContent=mapStops.map(s=>s.city.toUpperCase()).join(' → ');buildTimeline();window.scrollTo(0,0);updateScene();renderPanel();save();
+  document.querySelector('.brand').textContent=trip.title.toUpperCase();document.querySelector('.top-date').textContent=dateText(JapanPostcards.intro(trip)?.departureDate || mapStops[0].startDate)+'—'+dateText(mapStops.at(-1).endDate);document.querySelector('.panel-foot').firstChild.textContent=mapStops.map(s=>s.city.toUpperCase()).join(' → ');buildTimeline();window.scrollTo(0,0);updateScene();renderPanel();save();
 }
 function chapterDates(s) {
  if(s.dayTrip) return dateText(s.startDate)+' · DAGSUTFLYKT';
@@ -97,7 +133,6 @@ function chapterDates(s) {
  return dateText(s.startDate)+'—'+dateText(s.endDate);
 }
 function setStop(index){if(index===current)return;current=index;const s=mapStops[index];$('step-label').textContent=String(index+1).padStart(2,'0')+' / '+String(mapStops.length).padStart(2,'0');$('city').textContent=s.city;$('date').textContent=chapterDates(s);
- const highlight=$('stop-highlight');highlight.textContent=s.highlight||'';highlight.hidden=!s.highlight;
  $('photo').classList.toggle('excursion-art',Boolean(s.dayTrip));$('timeline-date').textContent=dateText(s.startDate);$('timeline-count').textContent=String(index+1).padStart(2,'0')+' / '+String(mapStops.length).padStart(2,'0');price.value=s.hotel.cost??'';price.setCustomValidity('');price.setAttribute('aria-label','Boendepris för '+s.hotel.name+' i '+(s.hotel.costCurrency||trip.currency));document.querySelector('.price span').textContent='BOENDE · '+(s.hotel.costCurrency||trip.currency);
  const scene=s.sceneImage,photo=$('photo'),src=format.safeURL(scene?.src,true);photo.style.backgroundImage=src?'url('+JSON.stringify(src)+')':'';photo.style.backgroundSize=src?(scene?.panel!=null?'400% 100%':'cover'):'';photo.style.backgroundPosition=src?(scene?.panel!=null?(scene.panel*100/3)+'% 50%':'center'):'';photo.dataset.image=src?'':String(index%4);photo.setAttribute('aria-label',scene?.alt||'Illustrativ resebild');
  const hotelPhoto=s.hotel.photo,hotelSrc=format.safeURL(hotelPhoto?.src,true),snapshot=$('hotel-snapshot');$('hotel-photo').hidden=!hotelSrc;$('hotel-placeholder').toggleAttribute('hidden',!!hotelSrc);if(hotelSrc)applyPhoto($('hotel-photo'),hotelPhoto,()=>{$('hotel-placeholder').removeAttribute('hidden')});const namedStay=(s.stay || s).id==='tokyo-ningyocho';
@@ -187,7 +222,9 @@ function mapPosition(index,segment,route,sceneScale,travelZoom,pan,regionalMix) 
 }
 function updateScene() {
   frame=0;if(!timeline) return;
-  const progress=JapanJourneyTimeline.clamp(-journey.getBoundingClientRect().top/Math.max(1,journey.offsetHeight-innerHeight));
+  const offset=-journey.getBoundingClientRect().top;
+  updateScrollHint(offset);
+  const progress=JapanJourneyTimeline.clamp(offset/Math.max(1,journey.offsetHeight-innerHeight));
   const {p,t,route,index,layers}=timeline.sample(progress), stop=mapStops[index];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const ease=JapanJourneyTimeline.ease;
@@ -238,11 +275,13 @@ function updateScene() {
   document.querySelector('.postcard-wrap').inert=detail<.08;
   const overview=detail<.48;
   const inHongkong=p.gateway==='hongkong';
-  const dateLabel=p.type==='liftoff' ? dateText(p.date)+' · HANEDA' : p.sendoff ? dateText(p.date)+' · '+p.sendoff.toUpperCase() : inHongkong ? (p.type==='approach'?'SVERIGE → HONGKONG':'I HONGKONG · FÖRE JAPAN') : (p.type==='split-liftoff' || (p.farewell && p.type==='ride')) ? dateText(p.date)+' · NARITA → OSAKA' : overview ? dateText(p.date)+' · '+(p.gateway==='arrival'?'FLYG TILL JAPAN':'FLYG TILL SVERIGE') : chapterDates(stop);
+  const extendedStay=inHongkong && p.departureDate && (p.type==='visit' || p.type==='exit');
+  const hongkongDate=inHongkong && (extendedStay ? dateText(p.departureDate)+' – '+dateText(p.arrivalDate) : dateText(p.date));
+  const dateLabel=p.type==='liftoff' ? dateText(p.date)+' · HANEDA' : p.sendoff ? dateText(p.date)+' · '+p.sendoff.toUpperCase() : inHongkong ? ((p.departureDate?hongkongDate+' · ':'')+(p.type==='approach'?'SVERIGE → HONGKONG':'I HONGKONG')) : (p.type==='split-liftoff' || (p.farewell && p.type==='ride')) ? dateText(p.date)+' · NARITA → OSAKA' : overview ? dateText(p.date)+' · '+(p.gateway==='arrival'?'FLYG TILL JAPAN':'FLYG TILL SVERIGE') : chapterDates(stop);
   if($('date').textContent!==dateLabel) $('date').textContent=dateLabel;
   $('open-book').dataset.date=p.date;
-  $('fill').style.width=progress*100+'%';$('timeline-date').textContent=inHongkong?'FÖRE JAPAN':dateText(p.date);
-  const vehicle={kind:p.kind || 'none',scale:p.kind && p.kind!=='none'?1:0,jump:0};
+  $('fill').style.width=progress*100+'%';$('timeline-date').textContent=inHongkong?(p.departureDate?hongkongDate:'FÖRE JAPAN'):dateText(p.date);
+  const vehicle={lightClothes:JapanHongkongScenes.lightClothes(p),kind:p.kind || 'none',scale:p.kind && p.kind!=='none'?1:0,jump:0};
   if(p.type==='board') vehicle.scale*=ease(t/.24);
   if(p.type==='exit') vehicle.scale*=1-ease((t-.74)/.26);
   if(p.type==='approach' && !p.fromMeeting) vehicle.scale*=ease(t/.28);
@@ -273,18 +312,7 @@ function updateScene() {
   }
   const postcard=memory || memories.find(m=>m.stopId===stop.id && m.date===p.date &&
     (!stop.stay || stop.dayTrip || !stop.stay.activities.some(a=>a.excursion && a.date===m.date)));
-  const gateway=(inHongkong?'arrival':p.gateway) || ({narita:'arrival',haneda:'departure'})[p.moment?.scene];
-  const flightCard=gateway && memories.find(m=>m.kind===gateway && m.stopId===stop.id && m.date===p.date);
-  const highlight=$('stop-highlight');
-  const greeting=inHongkong ? (p.type==='approach'?'Gustaf och Rebecca flyger från Sverige till Hongkong.':'Vi möter Mamma i Hongkong och flyger vidare till Tokyo tillsammans.') : null;
-  const friendsAtGate=p.gateway==='departure' && (p.type==='board' || p.type==='liftoff') && (stop.stay || stop).visitingFriends;
-  const names=friendsAtGate?.length?friendsAtGate.join(' och '):'';
-  const goodbye=names ? (p.type==='liftoff'?names+' vinkar från marken. Vi vinkar tillbaka från planet när det lyfter mot Frankfurt.':
-    'Vi vinkar hej då till '+names+' innan vi flyger hem via Frankfurt.') : null;
-  const description=p.moment?.caption || greeting || goodbye || memory?.caption || flightCard?.caption || (p.type==='stay' ? 'Vi stannar i '+stop.city+' och byter till '+mapStops[p.segment+1].hotel.name+'.' : stop.highlight || '');
-  if(highlight.textContent!==description) highlight.textContent=description;
-  highlight.hidden=!description;
-  JapanPostcards.show(trip,stop,p.type==='stay' ? null : postcard,p.moment?.title || p.title,p.date,date=>JapanBook.open(trip,date));
+  JapanPostcards.show(trip,stop,p.type==='stay' || inHongkong ? null : postcard,p.moment?.title || p.title || (inHongkong?'I Hongkong':null),p.date,date=>JapanBook.open(trip,date),p.awaiting,vehicle.lightClothes);
   const doors=window.positionJapanTrain(point,tangent,matrix,vehicle);
   const label=JapanTravelScenes.draw(p,t,vehicle,reduced,layers,doors,stageOffset,pixel);
   if(label) $('train-marker').setAttribute('aria-label',label);
@@ -385,8 +413,8 @@ try {
         if(item) {item.name=name;if(oldName==='KFC?' && item.reservationStatus==='tentative') delete item.reservationStatus;}
       }
       const stop=initial.stops.find(s=>s.id==='tokyo-shinjuku');
-      const goodbye=baseline.stops.find(s=>s.id===stop.id).activities.find(e=>e.name==='Mamma flyger hem till Hongkong');
-      if(!stop.activities.some(e=>e.name===goodbye.name)) stop.activities.push(goodbye);
+      const goodbye=baseline.stops.find(s=>s.id===stop.id).activities.find(e=>e.name==="Rebecca's Mamma flyger hem till Hongkong");
+      if(!stop.activities.some(e=>e.name===goodbye.name || e.name==='Mamma flyger hem till Hongkong')) stop.activities.push(goodbye);
       initial.revision='2026-11-27-vykort';
     }
     upgradeYuzawa(initial,baseline);
@@ -411,7 +439,7 @@ function scrollToPosition(position,behavior='instant') {
 }
 window.addEventListener('japan-show-scene',event=>scrollToPosition(event.detail));
 function journeyLinks() {
-  return {resstart:0,mamma:timeline.scenePosition('hongkong'),'petter-och-tam':timeline.scenePosition('friends'),
+  return {resstart:0,mamma:timeline.scenePosition('hongkong-family') ?? timeline.scenePosition('hongkong'),'cha-chaan-teng':timeline.scenePosition('cha-chaan-teng'),hongkongsmiddag:timeline.scenePosition('hongkong-dinner'),familjetraff:timeline.scenePosition('hongkong-family'),'petter-och-tam':timeline.scenePosition('friends'),
     'hej-da-mamma':timeline.scenePosition('narita-goodbye'),'hej-da-petter-och-tam':timeline.scenePosition('haneda-goodbye'),
     narita:timeline.farewellPosition,haneda:timeline.liftPosition,takamatsu:timeline.scenePosition('harbour'),nara:timeline.scenePosition('deer'),skidbussen:timeline.skiPosition,hemresan:timeline.homePosition,avskedet:timeline.farewellPosition};
 }
@@ -422,5 +450,9 @@ function openJourneyLink() {
 window.japanScenesOnDate=date=>timeline.onDate(date);
 load(initial);
 window.addEventListener('hashchange',openJourneyLink);
-requestAnimationFrame(openJourneyLink);
+requestAnimationFrame(()=>{
+  openJourneyLink();
+  hintOpeningOffset=-journey.getBoundingClientRect().top;
+  updateScrollHint(hintOpeningOffset);
+});
 })();

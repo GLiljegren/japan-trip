@@ -4,20 +4,21 @@
   };
   const dateFormat = new Intl.DateTimeFormat('sv-SE',{day:'numeric',month:'short',timeZone:'UTC'});
   const container = document.getElementById('travel-memory');
-  let lastMemory, lastParty, lastStop, lastTitle, lastDate;
+  let lastMemory, lastParty, lastStop, lastTitle, lastDate, lastAwaiting, lastLightClothes;
   function node(tag, cls, text) {
     const el=document.createElement(tag);
     el.className=cls;
     if (text) el.textContent=text;
     return el;
   }
-  function people(party) {
+  const lightPortraits={'assets/winter-guest.jpg':'assets/hongkong-gustaf.webp','assets/winter-partner.jpg':'assets/hongkong-rebecca.webp','assets/winter-mother.jpg':'assets/hongkong-mother.webp'};
+  function people(party,lightClothes=false) {
     const group=node('span','party-faces');
     for (const person of party) {
       const src=JapanItinerary.safeURL(person.portrait,true);
       if (!src) continue;
       const face=node('img','party-face');
-      face.src=src;
+      face.src=(lightClothes && lightPortraits[src]) || src;
       face.alt=person.label;
       group.append(face);
     }
@@ -48,15 +49,13 @@
   function page(trip,memory) {
     const card=node('section','memory-page');
     card.append(vignette(trip,memory));
-    const copy=node('div','memory-copy');
-    copy.append(node('h4','',memory.title),node('p','',memory.caption));
-    card.append(copy);
+    card.append(node('h4','',memory.title));
     return card;
   }
-  function show(trip,stop,memory,sceneTitle,date,onOpen) {
+  function show(trip,stop,memory,sceneTitle,date,onOpen,awaiting,lightClothes) {
     const title=memory?.title || sceneTitle || ('En dag i '+stop.city);
     const pageDate=memory?.date || date;
-    if(lastMemory===memory && lastParty===trip.party && lastStop===stop && lastTitle===title && lastDate===pageDate) return;
+    if(lastMemory===memory && lastParty===trip.party && lastStop===stop && lastTitle===title && lastDate===pageDate && lastAwaiting===awaiting && lastLightClothes===lightClothes) return;
     const stamp=document.getElementById('memory-stamp');
     const artSlot=document.getElementById('memory-vignette');
     if(lastMemory!==memory || lastParty!==trip.party) {
@@ -65,14 +64,16 @@
       artSlot.hidden=!memory;
       document.getElementById('activity-art').hidden=Boolean(memory);
     }
-    if(lastStop!==stop || lastParty!==trip.party || Boolean(lastMemory)!==Boolean(memory)) {
+    if(lastStop!==stop || lastParty!==trip.party || lastAwaiting!==awaiting || lastLightClothes!==lightClothes || Boolean(lastMemory)!==Boolean(memory)) {
       container.replaceChildren();
       container.hidden=Boolean(memory) || !trip.party?.length;
       if(!container.hidden) {
-        const party=trip.party.filter(p=>!p.returnDate || p.returnDate>stop.startDate);
+        const party=trip.party.filter(p=>(!p.returnDate || p.returnDate>stop.startDate) && !awaiting?.includes(p.label));
         const crew=node('div','crew-tag');
-        crew.append(people(party),node('span','',stop.visitingFriends?.length ? 'Med '+stop.visitingFriends.join(' och ') : party.length+' på resa'));
-        container.append(crew);
+        const faces=people(party,lightClothes);
+        if(faces.childElementCount)crew.append(faces);
+        if(stop.visitingFriends?.length)crew.append(node('span','','Med '+stop.visitingFriends.join(' och ')));
+        if(crew.childElementCount)container.append(crew);
       }
     }
     document.getElementById('memory-title').textContent=title;
@@ -80,7 +81,11 @@
     stamp.title=label;
     stamp.setAttribute('aria-label',label);
     stamp.onclick=()=>onOpen(pageDate);
-    lastMemory=memory; lastParty=trip.party; lastStop=stop; lastTitle=title; lastDate=pageDate;
+    lastMemory=memory; lastParty=trip.party; lastStop=stop; lastTitle=title; lastDate=pageDate;lastAwaiting=awaiting;lastLightClothes=lightClothes;
   }
-  window.JapanPostcards={memories,forDate:(trip,date)=>memories(trip).find(p=>p.date===date),page,show};
+  function intro(trip) {
+    return memories(trip).find(card=>card.kind==='arrival' && card.origin==='Sverige' &&
+      card.stopId===trip.stops[0].id && card.departureDate);
+  }
+  window.JapanPostcards={memories,intro,forDate:(trip,date)=>memories(trip).find(p=>p.date===date),page,show};
 })();

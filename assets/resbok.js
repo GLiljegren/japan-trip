@@ -49,6 +49,12 @@
     if (src) heading.style.backgroundImage = 'linear-gradient(90deg,#152e2ce8,#152e2c38),url('+JSON.stringify(src)+')';
     heading.append(element('small', 'DAG '+(dayNumber(date)-dayNumber(first)+1)+' / '+(dayNumber(last)-dayNumber(first)+1)),
       element('h3',pretty.format(new Date(date))),element('p',[...new Set(active.map(s=>s.city))].join(' → ')));
+    const intro=JapanPostcards.intro(trip);
+    const beforeJapan=intro && date>=intro.departureDate && date<intro.date;
+    if(beforeJapan) {
+      const flying=date===intro.departureDate;
+      heading.lastChild.textContent=flying?'Sverige → Hongkong':'Hongkong';
+    }
     if (memory) {
       heading.classList.add('book-keepsake');
       heading.lastChild.remove();
@@ -83,7 +89,7 @@
       }
       content.append(list);
     }
-    if(!events.length) content.append(element('p','Dagen är öppen för egna planer.'));
+    if(!events.length && !beforeJapan) content.append(element('p','Dagen är öppen för egna planer.'));
   }
   const nav=document.getElementById('book-date-nav');
   const [previous,next]=nav.querySelectorAll('button');
@@ -126,7 +132,7 @@
   dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
   tabs.forEach(t=>t.onclick=()=>render(t.dataset.page));
   window.JapanBook={
-    open(data,selectedDate){trip=data;first=trip.stops[0].startDate;last=trip.stops.at(-1).endDate;date=selectedDate;render('days');dialog.showModal();},
+    open(data,selectedDate){trip=data;first=JapanPostcards.intro(trip)?.departureDate || trip.stops[0].startDate;last=trip.stops.at(-1).endDate;date=selectedDate;render('days');dialog.showModal();},
     offerBackup(trip){const a=element('a','Hämta föregående sparade resplan');a.href=URL.createObjectURL(new Blob([JSON.stringify(trip,null,2)],{type:'application/json'}));a.download='tidigare-resplan.json';files.append(a);}
   };
 })();

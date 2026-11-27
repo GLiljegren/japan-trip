@@ -46,7 +46,7 @@
               "url": "https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/"
             }
           ],
-          "notes": "Gustaf, Rebecca och Mamma landar på Narita kl. 15.10."
+          "notes": "Gustaf, Rebecca och Rebecca's Mamma landar på Narita kl. 15.10."
         },
         {
           "name": "Marunouchi Naka-Dori illuminations and Christmas market",
@@ -380,7 +380,7 @@
         },
         {
           "date": "2026-12-21",
-          "name": "Mamma flyger hem till Hongkong",
+          "name": "Rebecca's Mamma flyger hem till Hongkong",
           "notes": "Vi tar farväl i Tokyo och fortsätter själva till Osaka.",
           "cost": null
         }
@@ -1420,7 +1420,7 @@
       "portrait": "assets/winter-partner.jpg"
     },
     {
-      "label": "Mamma",
+      "label": "Rebecca's Mamma",
       "portrait": "assets/winter-mother.jpg",
       "returnDate": "2026-12-21",
       "returnTo": "Hongkong"
@@ -1432,18 +1432,37 @@
       "date": "2026-12-17",
       "kind": "arrival",
       "title": "Sverige → Hongkong → Tokyo",
-      "caption": "Gustaf och Rebecca flyger från Sverige till Hongkong. Där möter de Mamma och alla tre fortsätter till Tokyo. Landning på Narita den 17 december kl. 15.10.",
+      "caption": "Gustaf och Rebecca flyger från Sverige den 13 december. Vid familjeträffen i Hongkong ansluter Rebecca's Mamma. Den 17 december landar alla tre på Narita kl. 15.10.",
       "origin": "Sverige",
       "joiningInHongkong": [
-        "Mamma"
+        "Rebecca's Mamma"
+      ],
+      "departureDate": "2026-12-13",
+      "hongkongNote": "Gustaf äter på en cha chaan teng (茶餐廳) med sin kantonesisklärare, och vi äter middag med Rebeccas kompisar. När vi träffar familjen ansluter Rebecca's Mamma till resan.",
+      "hongkongScenes": [
+        {
+          "scene": "cha-chaan-teng",
+          "title": "På cha chaan teng",
+          "caption": "Gustaf och hans kantonesisklärare äter tillsammans på en cha chaan teng (茶餐廳)."
+        },
+        {
+          "scene": "hongkong-dinner",
+          "title": "Middag med Rebeccas kompisar",
+          "caption": "Gustaf och Rebecca delar några rätter med Rebeccas kompisar i Hongkong."
+        },
+        {
+          "scene": "hongkong-family",
+          "title": "Familjeträff i Hongkong",
+          "caption": "Här möter vi Rebecca's Mamma, Rebeccas syster, hennes man och deras tvååring. Rebecca's Mamma följer sedan med oss till Tokyo."
+        }
       ]
     },
     {
       "stopId": "osaka",
       "date": "2026-12-21",
       "kind": "farewell",
-      "title": "Vi ses, Mamma!",
-      "caption": "Från Tokyo flyger Mamma hem till Hongkong. Gustaf och Rebecca vinkar från planet till Osaka."
+      "title": "Vi ses, Rebecca's Mamma!",
+      "caption": "Från Tokyo flyger Rebecca's Mamma hem till Hongkong. Gustaf och Rebecca vinkar från planet till Osaka."
     },
     {
       "stopId": "kyoto",

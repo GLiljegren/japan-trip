@@ -148,7 +148,10 @@ appear once, on the map. During a platform walk the camera pans with the group.
 It holds its close view until the last passenger is aboard. The opening and
 homeward flights share the atlas. An arrival postcard with origin "Sverige"
 adds the flight to Hongkong before the Japan itinerary. Its joiningInHongkong
-list names the people waiting there. The flight has no assumed departure date.
+list names the people joining there. With a hongkong-family scene they join at the family visit. An optional departureDate on that card starts the journey and daybook before Japan.
+hongkongNote describes the stay without assigning an activity to a particular day.
+hongkongScenes adds scroll scenes during the stay before boarding for Tokyo.
+Each has a scene (cha-chaan-teng, hongkong-dinner or hongkong-family), title and caption.
 #haneda opens the ground-to-plane wave at liftoff. #hemresan opens the flight via Frankfurt. #narita and #avskedet open the two-plane wave on December 21 before the camera follows the Osaka flight.
 transport-demo.json demonstrates train -> bus -> train. Load it using
 "Resbok → Resplan → Öppna JSON" to preview both changes without editing your original trip.
@@ -176,7 +179,7 @@ A postcard has stopId, date (within that stop), kind, title and caption.
 The illustrated kinds are arrival, departure, farewell, christmas, ferry, temple and ski.
 A postcard opens its date in Resboken. A farewell at the destination of a
 matching flight leg also shows the second plane on that leg. In this trip the
-two plane labels represent the couple flying to Osaka and Mamma flying home.
+two plane labels represent the couple flying to Osaka and Rebecca's Mamma flying home.
 
 DAY TRIPS ON THE MAP
 A dated activity can include an excursion with city, coordinates, outbound

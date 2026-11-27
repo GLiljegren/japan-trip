@@ -72,14 +72,14 @@
     const airport=home?haneda:narita;
     const fade=value=>reduced?Number(value>=.5):ease(value);
     const dimensions=viewport();
-    const hongkongGate={zoom:local.zoom*.26,anchor:local.anchor};
+    const hongkongGate={zoom:local.zoom*.325,anchor:local.anchor};
     if(p.gateway==='hongkong') {
       const approaching=p.type==='approach';
       const route=p.firstFlight?fromSweden:inbound;
       const along=approaching?ease(t/.90):p.firstFlight?1:0;
       const pose=route.sample(along);
       const frame=approaching?lerpPose(overview([route],pose.point,dimensions),hongkongGate,fade((t-.66)/.34)):hongkongGate;
-      return paint(pose,frame,1,new Map([[route,along]]),dimensions,true);
+      return paint(pose,frame,1,new Map([[route,along]]),dimensions,true,JapanJourneyTimeline.closeUp(p,t));
     }
     const moving=home ? west : inbound;
     // The first few map units of the Frankfurt arc double as the local departure track.
@@ -157,7 +157,7 @@
     }
     return result;
   }
-  function paint(pose,frame,visibility,progress,dimensions,hongkongChapter=false) {
+  function paint(pose,frame,visibility,progress,dimensions,hongkongChapter=false,hongkongCloseUp=0) {
     const {point,tangent}=pose;
     const {zoom,anchor}=frame;
     camera.setAttribute('transform','translate('+(anchor.x-point.x*zoom)+' '+(anchor.y-point.y*zoom)+') scale('+zoom+')');
@@ -166,6 +166,7 @@
     const hongkongLabel=hongkong.node.lastElementChild;
     hongkongLabel.setAttribute('text-anchor',hongkongChapter?'end':'start');
     hongkongLabel.setAttribute('x',hongkongChapter?-8:8);
+    hongkongLabel.setAttribute('y',17+68*hongkongCloseUp);
     const split=progress.has(toOsaka);
     if(group.hasAttribute('data-farewell')!==split) {
       group.toggleAttribute('data-farewell',split);

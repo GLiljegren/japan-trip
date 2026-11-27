@@ -12,9 +12,9 @@
     }
     const center=p=>(p.start+p.end)/2;
     function link(date,title,p) {dateLinks.push({date,title,at:center(p)});}
-    function sendoff(base,airport,title,caption) {
+    function sendoff(base,airport,title) {
       const phase=add('visit',meetingDuration,{...base,meeting:true,sendoff:airport,
-        moment:{scene:airport+'-goodbye',title,caption}});
+        moment:{scene:airport+'-goodbye',title}});
       link(phase.date,title,phase);
       return phase;
     }
@@ -40,14 +40,25 @@
         const card=memories.find(m=>m.kind==='arrival' && m.stopId===stop.id);
         if(card?.origin==='Sverige') {
           const gate={...base,kind:'flight',place:'Hongkong',gateway:'hongkong',
-            joining:Array.isArray(card.joiningInHongkong)?card.joiningInHongkong:[]};
-          const outward=add('approach',2.8,{...gate,firstFlight:true,title:'Från Sverige till Hongkong'});
-          link(base.date,outward.title,outward);
-          add('exit',1.2,{...gate,firstFlight:true});
-          const title='Vi möts i Hongkong';
-          const meeting=add('visit',meetingDuration,{...gate,kind:null,meeting:true,moment:{scene:'hongkong',title}});
-          link(base.date,title,meeting);
-          add('board',1.65,{...gate,title:'Ombord mot Tokyo'});
+            departureDate:card.departureDate,arrivalDate:card.date,
+            date:card.departureDate || base.date,joining:Array.isArray(card.joiningInHongkong)?card.joiningInHongkong:[]};
+          const outward=add('approach',2.8,{...gate,firstFlight:true,awaiting:gate.joining,title:'Från Sverige till Hongkong'});
+          link(gate.date,outward.title,outward);
+          add('exit',1.2,{...gate,firstFlight:true,awaiting:gate.joining});
+          const localVisits=(card.hongkongScenes || []).filter(m=>JapanHongkongScenes.keys.includes(m.scene));
+          const reunion=localVisits.find(m=>m.scene==='hongkong-family');
+          const welcome=reunion ? {scene:'hongkong',title:'Framme i Hongkong'} :
+            {scene:'hongkong',title:'Vi möts i Hongkong'};
+          let awaiting=gate.joining;
+          for(const moment of [welcome,...localVisits]) {
+            const meeting=moment===(reunion || welcome);
+            if(meeting)awaiting=null;
+            const visit=add('visit',meeting?meetingDuration:2.25,{...gate,kind:null,meeting,awaiting,moment});
+            if(card.departureDate && card.departureDate<card.date) {
+              dateLinks.push({date:card.departureDate,until:card.date,title:moment.title,at:center(visit)});
+            } else link(base.date,moment.title,visit);
+          }
+          add('board',1.65,{...gate,date:card.date,title:'Ombord mot Tokyo'});
           arrival.fromMeeting=true;
         }
         const flight=add('approach',2.6,arrival);
@@ -76,8 +87,7 @@
           const friends=(stop.stay || stop).visitingFriends;
           if(friends?.length) {
             const names=friends.join(' och ');
-            flight.groundParty=sendoff({...base,date:flight.date},'haneda','Hej då, '+names+'!',
-              'Vi vinkar hej då till '+names+' på Haneda innan vi flyger hem till Sverige.');
+            flight.groundParty=sendoff({...base,date:flight.date},'haneda','Hej då, '+names+'!');
             flight.atGate=true;
           }
           add('board',1.65,flight);
@@ -104,8 +114,7 @@
       if(mode==='flight' && stop.city==='Tokyo' && next.city==='Osaka') {
         const farewell=memories.find(m=>m.kind==='farewell' && m.date===common.date && m.stopId===next.id);
         if(farewell) {
-          sendoff({...base,date:common.date},'narita','Hej då, Mamma!',
-            'Vi vinkar till varandra på Narita. Mamma ska till Hongkong och vi ska till Osaka.');
+          sendoff({...base,date:common.date},'narita',"Hej då, Rebecca's Mamma!");
           travel({...common,farewell,atGate:true,title:farewell.title},3.4);
           return;
         }
@@ -144,9 +153,9 @@
         // Crossfade adjacent activities over the same distance either side of their boundary.
         const width=.36;
         if(previous?.moment && at-p.start<width) {
-          const mix=ease(.5+(at-p.start)/(2*width));
+          const mix=p.meeting && previous.awaiting ? ease((at-p.start)/width) : ease(.5+(at-p.start)/(2*width));
           layer(previous,1,1-mix);layer(p,t,mix);
-        } else if(next?.moment && p.end-at<width) {
+        } else if(next?.moment && !(p.awaiting && next.meeting) && p.end-at<width) {
           const mix=ease(.5-(p.end-at)/(2*width));
           layer(p,t,1-mix);layer(next,0,mix);
         } else layer(p,t,1);
@@ -164,7 +173,7 @@
     const lift=phases.find(p=>p.type==='liftoff');
     const liftPosition=lift?center(lift)/length:null;
     return {length,sample,scenePosition,liftPosition,homePosition,farewellPosition,stopPosition:i=>visits[i]/length,skiPosition:skiBus==null?null:skiBus/length,
-      onDate:date=>dateLinks.filter(l=>l.date===date).map(l=>({title:l.title,position:l.at/length}))};
+      onDate:date=>dateLinks.filter(l=>l.date===date || (date>l.date && date<l.until)).map(l=>({title:l.title,position:l.at/length}))};
   }
   // Both the walkers and the lens sample the same staggered steps. Boarding ends
   // before the last fifth of the phase, leaving time to see the occupied cabin.

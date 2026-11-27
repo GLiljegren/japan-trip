@@ -14,7 +14,7 @@
     booking:'provider url', breakfast:'startTime endTime notes',
     activities:venue, restaurants:venue, links:'label url', notice:'text url checkedOn',
     foodIdeas:'group name url', party:'label portrait returnDate returnTo',
-    postcards:'stopId date kind title caption origin joiningInHongkong', mapScenes:'scene title date',
+    postcards:'stopId date kind title caption origin joiningInHongkong departureDate hongkongNote hongkongScenes', hongkongScenes:'scene title caption', mapScenes:'scene title date',
     excursion:'city coordinates sceneImage highlight returnHighlight outbound inbound',
     outbound:transport, inbound:transport, transportToNext:transport, segments:'from to mode service',
     coordinates, waypoints:coordinates, photo, sceneImage:photo
@@ -75,6 +75,11 @@
         if(!card || typeof card!=='object')fail('Each postcard must be an object.');
         for(const key of ['stopId','kind','title','caption'])text(card[key],'postcard.'+key);
         date(card.date,'postcard.date');
+        if(card.hongkongScenes!=null) {
+          if(!Array.isArray(card.hongkongScenes))fail('hongkongScenes must be a list.');
+          for(const moment of card.hongkongScenes)for(const key of ['scene','title','caption'])text(moment?.[key],'hongkongScenes.'+key);
+        }
+        if(card.departureDate && date(card.departureDate,'postcard.departureDate')>card.date)fail('Departure must be on or before arrival.');
       }
     }
     const ids=new Set();data.stops.forEach((s,i)=>{const label='Stop '+(i+1);if(!s||typeof s!=='object')fail(label+' must be an object.');if(s.label!=null&&typeof s.label!=='string')fail(label+'.label must be text.');s.id=s.id||'stop-'+(i+1);text(s.id,label+'.id');if(ids.has(s.id))fail('Stop ids must be unique.');ids.add(s.id);s.city=text(s.city,label+'.city');s.startDate=date(s.startDate,label+'.startDate');s.endDate=date(s.endDate,label+'.endDate');if(s.endDate<=s.startDate)fail(label+': endDate must follow startDate.');if(i&&s.startDate<data.stops[i-1].endDate)fail(label+': dates overlap or stops are out of order.');if(s.status==='pending'){if(i!==data.stops.length-1||i===0)fail('A pending stop must be the final stop after a known destination.');s.coordinates=null;}else s.coordinates=coords(s.coordinates||known[s.city],label+'.coordinates');if(!s.hotel)fail(label+'.hotel is required.');s.hotel.name=text(s.hotel.name,label+'.hotel.name');s.hotel.cost=cost(s.hotel.cost,label+'.hotel.cost');s.hotel.photo=image(s.hotel.photo,label+'.hotel.photo');s.sceneImage=image(s.sceneImage,label+'.sceneImage');

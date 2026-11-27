@@ -9,6 +9,7 @@
   function smooth(t) {t=clamp(t);return t*t*(3-2*t);}
   const turn=Math.PI*2;
   const stages=new Image(), poses=new Image(), walkers=new Image();
+  const hongkongSprites=new Image();
   const sources=[[stages,'travel-stages.webp'],[poses,'travel-poses.webp'],[walkers,'ski-friends.webp']];
   let chapters=[],trip,ready=false;
   function stamp(image,index,w,h,x,y,width,height,angle=0) {
@@ -55,7 +56,7 @@
     ctx.strokeStyle='#fff5d7';ctx.beginPath();ctx.moveTo(left+depth*.35,y+depth*.12);
     ctx.lineTo(right-depth*.05,y+depth*.12);ctx.stroke();ctx.restore();
   }
-  function paintBodies(reduced,changingScenes,greeting,apron) {
+  function paintBodies(reduced,changingScenes,greeting,apron,lightClothes) {
     const placed=[];
     for(const [slot,samples] of bodies) {
       const total=samples.reduce((sum,s)=>sum+s.weight,0);
@@ -74,25 +75,33 @@
       const skiing=pose==='ski',standing=pose==null && slot!==4;
       const sheet=(skiing || standing)?walkers:poses;
       const frame=skiing?4+slot:standing?slot:pose??3;
-      ctx.save();ctx.globalAlpha=alpha;stamp(sheet,frame,160,160,x,y,size,size,tilt);
-      if(greeting) {
+      ctx.save();ctx.globalAlpha=alpha;
+      const localFrame=lightClothes ? JapanHongkongScenes.frame(slot,pose===4 || pose===5 || pose==='dining') : null;
+      if(localFrame!=null) {
+        if(hongkongSprites.naturalWidth)stamp(hongkongSprites,localFrame,160,160,x,y,size,size,tilt);
+      }
+      else stamp(sheet,frame,160,160,x,y,size,size,tilt);
+      if(greeting && slot<5) {
         waveHand(x,y,size,greeting.side(slot),slot,greeting.time,greeting.strength,reduced);
         const guest=greeting.guests?.get(slot);
-        if(guest) tags.push({x,y:y+4,label:guest});
+        if(guest) tags.push({x,y:y+4,label:guest,alpha});
       }
       ctx.restore();
     }
     if(!tags.length) return;
-    ctx.save();ctx.globalAlpha=greeting.strength;ctx.font='600 11px system-ui';
-    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.save();
     for(const [i,tag] of tags.sort((a,b)=>a.x-b.x).entries()) {
-      const width=ctx.measureText(tag.label).width+12;
-      const x=tag.x+(tags.length===2?(i?5:-5):0);
-      ctx.fillStyle='#fff8e8';ctx.strokeStyle='#97a697';ctx.lineWidth=.8;
-      ctx.beginPath();ctx.roundRect(x-width/2,tag.y,width,16,8);ctx.fill();ctx.stroke();
-      ctx.fillStyle='#29483e';ctx.fillText(tag.label,x,tag.y+8);
+      ctx.globalAlpha=tag.alpha*(greeting.labelStrength ?? greeting.strength);
+      drawLabel(tag.label,tag.x+(tags.length===2?(i?5:-5):0),tag.y);
     }
     ctx.restore();
+  }
+  function drawLabel(text,x,y) {
+    ctx.font='600 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    const width=ctx.measureText(text).width+12;
+    ctx.fillStyle='#fff8e8';ctx.strokeStyle='#97a697';ctx.lineWidth=.8;
+    ctx.beginPath();ctx.roundRect(x-width/2,y,width,16,8);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#29483e';ctx.fillText(text,x,y+8);
   }
   function prop(index,x,y,size,tilt=0) {stamp(poses,index,160,160,x,y,size,size,tilt);}
   function sparkle(x,y,r) {
@@ -212,6 +221,9 @@
     chapters=stops.map(stop=>({stop,moments:(stop.mapScenes || []).filter(m=>Object.hasOwn(scenes,m.scene))}));
     ready=false;
     if(!trip.party?.length && !chapters.some(c=>c.moments.length)) return;
+    if(chapters[0]?.moments.some(m=>m.scene==='narita') && !hongkongSprites.src) {
+      hongkongSprites.onload=redraw;hongkongSprites.src='assets/hongkong-guests.webp';
+    }
     const loaded=()=>{ready=sources.every(([im])=>im.complete && im.naturalWidth);redraw();};
     for(const [im,file] of sources) {im.onload=loaded;if(!im.src) im.src='assets/'+file;}
     loaded();
@@ -224,7 +236,9 @@
       (phase.type==='visit' && meeting && date>=meeting.date) || phase.moment?.scene==='karaoke' || phase.sendoff==='haneda');
     const cast=(trip.party || []).map((p,i)=>({...p,slot:p.returnDate ? 4 : i})).filter(p=>p.slot<=4 && (!p.returnDate || p.returnDate>date || (phase.sendoff==='narita' && p.returnDate===date)));
     if(friends) (stop.visitingFriends || stop.stay?.visitingFriends || []).slice(0,2).forEach((label,i)=>cast.push({label,slot:2+i}));
-    return phase.firstFlight ? cast.filter(person=>!phase.joining.includes(person.label)) : cast;
+    const present=phase.awaiting ? cast.filter(person=>!phase.awaiting.includes(person.label)) : cast;
+    if(phase.gateway==='hongkong' && phase.moment)return JapanHongkongScenes.cast(phase.moment.scene,present);
+    return present;
   }
   // Keep a recognizable part of each painted set. Feather only the cut edges.
   const crops=[
@@ -254,13 +268,19 @@
     const w=tile.width*scale,h=tile.height*scale;
     ctx.drawImage(tile,-w/2,(set===1?28:9)-h,w,h);
   }
+  function stageTransform(scene) {
+    const scale=JapanHongkongScenes.keys.includes(scene)?1.14:.82;
+    ctx.scale(scale,scale);ctx.translate(0,-18);
+  }
   function drawStop(layer,reduced,walking) {
     const {phase,pose,alpha}=layer,stop=chapters[phase.index].stop,scene=phase.moment?.scene;
     const cast=peopleIn(phase);
     const t=reduced?.5:clamp((pose-.08)/.78);
     ctx.save();ctx.globalAlpha=alpha;weight=walking?1:alpha;
-    ctx.scale(.82,.82);ctx.translate(0,-18);
+    stageTransform(scene);
     if(phase.type==='ski') JapanSkiScene.draw(ctx,cast,t,actor);
+    else if(scene==='hongkong' && phase.awaiting) walk(cast,t,36);
+    else if(JapanHongkongScenes.keys.includes(scene)) JapanHongkongScenes.draw(scene,ctx,cast,t,actor);
     else if(scene) {
       const [set,action]=scenes[scene];
       if(set!=null) scenery(set);
@@ -283,7 +303,10 @@
       pen.save();pen.beginPath();pen.roundRect(x-10,top-22,20,23,7);pen.clip();
       pen.fillStyle='#d1dfd3';pen.fillRect(x-10,top-22,20,23);
       pen.globalAlpha*=occupancy[i];
-      if(person.slot===4) pen.drawImage(poses,3*160+43,7,73,75,x-11,top-22,24,25);
+      const localFrame=vehicle.lightClothes ? JapanHongkongScenes.frame(person.slot) : null;
+      if(localFrame!=null) {
+        if(hongkongSprites.naturalWidth)pen.drawImage(hongkongSprites,localFrame%4*160+46,Math.floor(localFrame/4)*160+2,66,76,x-11,top-22,24,25);
+      } else if(person.slot===4) pen.drawImage(poses,3*160+43,7,73,75,x-11,top-22,24,25);
       else pen.drawImage(walkers,person.slot*160+42,4,70,80,x-11,top-22,24,26);
       pen.restore();
       if(greeting && occupancy[i]>0) {
@@ -362,10 +385,15 @@
       // The people already seated wave back while the others pass the door.
       const start=p.type==='board'?.47:.18;
       const time=clamp((t-start)/.22);
-      return {time,strength:.88*Math.sin(Math.PI*time),side:()=>-1};
+      const wave={time,strength:.88*Math.sin(Math.PI*time),side:()=>-1};
+      if(p.type==='board' && p.gateway==='hongkong') {
+        wave.guests=new Map(cast.filter(person=>p.joining.includes(person.label)).map(person=>[person.slot,person.label]));
+        wave.labelStrength=smooth(t/.09);
+      }
+      return wave;
     }
     const strength=meet?smooth((t-.08)/.14)*(1-smooth((t-.82)/.15)):smooth(t/.11)*(1-smooth((t-.66)/.16));
-    const guests=meet?new Map(cast.filter(person=>p.gateway==='hongkong'?
+    const guests=meet && !JapanHongkongScenes.labels[p.moment?.scene]?new Map(cast.filter(person=>p.gateway==='hongkong'?
       p.joining.includes(person.label):p.sendoff==='narita'?person.returnDate===p.date:person.slot===2 || person.slot===3).map(person=>[person.slot,person.label])):null;
     return {guests,strength,time:t,side:slot=>{
       if(p.farewell || p.sendoff==='narita') return slot===4?1:-1;
@@ -413,14 +441,29 @@
         passengerWindows(cast,seats,vehicle,stageOffset,vehicle.scale*cabin*Math.max(0,...seats),greeting,reduced);
       }
       const apron=p.groundParty ? (p.type==='board'?smooth(t/.30):1) : 0;
-      paintBodies(reduced,layers.length===2,greeting,apron);
+      paintBodies(reduced,layers.length===2,greeting,apron,vehicle.lightClothes);
+      for(const layer of layers) {
+        const scene=layer.phase.moment?.scene;
+        if(!JapanHongkongScenes.keys.includes(scene))continue;
+        ctx.save();ctx.globalAlpha=layer.alpha;stageTransform(scene);
+        JapanHongkongScenes.foreground(scene,ctx,reduced?.5:clamp((layer.pose-.08)/.78));
+        if(layer.phase===p) {
+          const tag=JapanHongkongScenes.labels[scene];
+          ctx.globalAlpha*=reduced?1:smooth(t/.13)*smooth((1-t)/.13);
+          drawLabel(tag.text,tag.x,tag.y);
+        }
+        ctx.restore();
+      }
     }
     if(p.type==='liftoff') {
       const friends=(stop.stay || stop).visitingFriends.join(' och ');
       return friends+' vinkar från Haneda. '+cast.map(person=>person.label).join(' och ')+' vinkar tillbaka från planet.';
     }
-    if(moment) return title+' · '+cast.map(c=>c.label).join(', ');
-    if(p.farewell) return p.farewell.caption;
+    if(moment) {
+      const group=JapanHongkongScenes.labels[moment.scene];
+      return [title,group?.text,cast.map(c=>c.label).join(', ')].filter(Boolean).join(' · ');
+    }
+    if(p.farewell) return [p.farewell.title,p.place+' → '+p.destination].join(' · ');
     if(resting) return stop.city+' · '+cast.map(person=>person.label).join(', ');
     if(p.gateway || p.type==='stay') return title+' · '+cast.map(c=>c.label).join(', ');
     return action ? title+' · '+cast.map(c=>c.label).join(', ') : null;
