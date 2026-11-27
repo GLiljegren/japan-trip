@@ -1438,12 +1438,12 @@
         "Rebecca's Mamma"
       ],
       "departureDate": "2026-12-13",
-      "hongkongNote": "Gustaf äter på en cha chaan teng (茶餐廳) med sin kantonesisklärare, och vi äter middag med Rebeccas kompisar. När vi träffar familjen ansluter Rebecca's Mamma till resan.",
+      "hongkongNote": "Rebecca följer med Gustaf till en cha chaan teng (茶餐廳) för att träffa hans kantonesisklärare, och vi äter middag med Rebeccas kompisar. När vi träffar familjen ansluter Rebecca's Mamma till resan.",
       "hongkongScenes": [
         {
           "scene": "cha-chaan-teng",
           "title": "På cha chaan teng",
-          "caption": "Gustaf och hans kantonesisklärare äter tillsammans på en cha chaan teng (茶餐廳)."
+          "caption": "Gustaf och Rebecca äter med Gustafs kantonesisklärare på en cha chaan teng (茶餐廳)."
         },
         {
           "scene": "hongkong-dinner",

@@ -71,7 +71,8 @@
       if(activities.length) {
         activities.forEach((moment,j)=>{
           const meeting=moment.scene==='friends';
-          const step=add('visit',meeting?meetingDuration:1.65,{...base,date:moment.date,moment,meeting});
+          const duration=meeting?meetingDuration:moment.scene==='newyear'?2.8:1.65;
+          const step=add('visit',duration,{...base,date:moment.date,moment,meeting});
           if(!j) visits[i]=center(step);
           link(moment.date,moment.title,step);
         });

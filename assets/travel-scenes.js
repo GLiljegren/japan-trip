@@ -9,8 +9,8 @@
   function smooth(t) {t=clamp(t);return t*t*(3-2*t);}
   const turn=Math.PI*2;
   const stages=new Image(), poses=new Image(), walkers=new Image();
-  const hongkongSprites=new Image();
-  const sources=[[stages,'travel-stages.webp'],[poses,'travel-poses.webp'],[walkers,'ski-friends.webp']];
+  const hongkongSprites=new Image(),winterMother=new Image(),christmasProps=new Image(),templeBell=new Image();
+  const sources=[[stages,'travel-stages.webp'],[poses,'travel-poses.webp'],[walkers,'ski-friends.webp'],[winterMother,'mamma-japan.webp']];
   let chapters=[],trip,ready=false;
   function stamp(image,index,w,h,x,y,width,height,angle=0) {
     ctx.save();ctx.translate(x,y);ctx.rotate(angle);
@@ -79,8 +79,10 @@
       const localFrame=lightClothes ? JapanHongkongScenes.frame(slot,pose===4 || pose===5 || pose==='dining') : null;
       if(localFrame!=null) {
         if(hongkongSprites.naturalWidth)stamp(hongkongSprites,localFrame,160,160,x,y,size,size,tilt);
-      }
-      else stamp(sheet,frame,160,160,x,y,size,size,tilt);
+      } else if(slot===4) {
+        const motherPose=pose===2 ? 2 : pose===6 ? 1 : 0;
+        stamp(winterMother,motherPose,160,160,x,y,size*1.08,size*1.08,tilt);
+      } else stamp(sheet,frame,160,160,x,y,size,size,tilt);
       if(greeting && slot<5) {
         waveHand(x,y,size,greeting.side(slot),slot,greeting.time,greeting.strength,reduced);
         const guest=greeting.guests?.get(slot);
@@ -161,7 +163,62 @@
     ctx.fillStyle='#c94743';ctx.font='bold 17px Georgia';ctx.fillText('♥',7+10*t,0-18*t);
   }
   function christmas(cast,t) {
-    diners(cast,t);prop(11,7,52-7*Math.sin(Math.PI*t),34,.13*Math.sin(turn*t));
+    diners(cast,t);
+    if(!christmasProps.naturalWidth) {prop(11,66,50,54);return;}
+    stamp(christmasProps,0,256,256,-79,42,98,98);
+    stamp(christmasProps,1,256,256,-62,56,32,32);
+    stamp(christmasProps,2,256,256,69,53,56,56);
+  }
+  const midnightStrike=.48;
+  const sceneTime=pose=>clamp((pose-.08)/.78);
+  function newYear(cast,t,reduced) {
+    const after=t>=midnightStrike,ring=clamp((t-midnightStrike)/(1-midnightStrike));
+    const bowing=reduced?0:Math.sin(Math.PI*smooth(ring/.85));
+    cast.forEach((person,i)=>actor(person,-65+i*36,51,52-4*bowing,.18*bowing));
+
+    if(templeBell.naturalWidth) {
+      ctx.save();ctx.translate(47,-45);ctx.lineCap='round';
+      // Both ends of the striker hang from the same beam on parallel ropes.
+      ctx.fillStyle='#694635';ctx.fillRect(-31,-4,5,89);ctx.fillRect(90,-4,5,89);
+      ctx.fillStyle='#936545';ctx.fillRect(-35,-9,134,7);
+      ctx.fillStyle='#d19b62';ctx.fillRect(-35,-9,134,1.5);
+      ctx.fillStyle='#51433a';ctx.fillRect(-2,-3,4,9);
+      const swing=reduced?0:Math.sin(6*Math.PI*ring)*Math.exp(-5*ring)*.037;
+      ctx.save();ctx.rotate(swing);ctx.drawImage(templeBell,-34,1,68,79);ctx.restore();
+
+      const pull=.31*smooth(t/.31);
+      const angle=reduced?(after?-.24:0):after?
+        -.24*Math.cos(ring*2*Math.PI)*Math.exp(-4*ring):
+        pull-(.31+.24)*smooth((t-.31)/(midnightStrike-.31));
+      const dx=62*Math.sin(angle),dy=62*Math.cos(angle)-3;
+      ctx.strokeStyle='#655139';ctx.lineWidth=1.8;
+      for(const x of [52,76]) {
+        ctx.beginPath();ctx.moveTo(x,-3);ctx.lineTo(x+dx,dy);ctx.stroke();
+      }
+      ctx.fillStyle='#926642';ctx.strokeStyle='#51382d';ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.roundRect(43+dx,dy-4,42,9,3);ctx.fill();ctx.stroke();
+      ctx.fillStyle='#deb782';ctx.fillRect(47+dx,dy-2,33,1.3);
+      ctx.fillStyle='#c89a6a';ctx.beginPath();ctx.ellipse(44+dx,dy+.5,2.3,4,0,0,turn);ctx.fill();ctx.stroke();
+
+      if(after && !reduced) {
+        const alpha=ctx.globalAlpha;
+        for(const delay of [0,.16]) {
+          const wave=(ring-delay)/.7;
+          if(wave<0 || wave>=1)continue;
+          ctx.globalAlpha=alpha*(1-wave)*.95;ctx.strokeStyle='#ffe3a0';ctx.lineWidth=2.5-wave;
+          for(const side of [-1,1]) {
+            ctx.beginPath();ctx.ellipse(side*26,54,9+wave*25,14+wave*17,0,
+              side<0?2.52:-.62,side<0?3.76:.62);ctx.stroke();
+          }
+        }
+      }
+      ctx.restore();
+    }
+    ctx.save();ctx.translate(-48,62);
+    ctx.fillStyle='#263f42';ctx.strokeStyle=after?'#efc375':'#a5ada1';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.roundRect(-26,-9,52,18,9);ctx.fill();ctx.stroke();
+    ctx.font='bold 13px monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle=after?'#ffe3a0':'#fff5df';ctx.fillText(after?'00.00':'23.59',0,.5);ctx.restore();
   }
   function deer(cast,t) {
     cast.forEach((p,i)=>actor(p,-78+37*i+8*t,47+4*i,50,.08*Math.sin(Math.PI*t)));
@@ -214,7 +271,7 @@
       actor(person,person.slot===4?-61-apart:16+i*40+apart,46+i%2*4,54);
     })],
     'haneda-goodbye':[14,meet],
-    newyear:[9,bow],friends:[10,meet],kawagoe:[13,walk],karaoke:[11,sing],haneda:[14,goodbye]
+    newyear:[9,newYear],friends:[10,meet],kawagoe:[13,walk],karaoke:[11,sing],haneda:[14,goodbye]
   };
   function configure(data,stops,redraw) {
     trip=data;
@@ -223,6 +280,12 @@
     if(!trip.party?.length && !chapters.some(c=>c.moments.length)) return;
     if(chapters[0]?.moments.some(m=>m.scene==='narita') && !hongkongSprites.src) {
       hongkongSprites.onload=redraw;hongkongSprites.src='assets/hongkong-guests.webp';
+    }
+    if(!christmasProps.src && chapters.some(c=>c.moments.some(m=>m.scene==='christmas'))) {
+      christmasProps.onload=redraw;christmasProps.src='assets/kyoto-christmas.webp';
+    }
+    if(!templeBell.src && chapters.some(c=>c.moments.some(m=>m.scene==='newyear'))) {
+      templeBell.onload=redraw;templeBell.src='assets/zojoji-bell.webp';
     }
     const loaded=()=>{ready=sources.every(([im])=>im.complete && im.naturalWidth);redraw();};
     for(const [im,file] of sources) {im.onload=loaded;if(!im.src) im.src='assets/'+file;}
@@ -275,7 +338,7 @@
   function drawStop(layer,reduced,walking) {
     const {phase,pose,alpha}=layer,stop=chapters[phase.index].stop,scene=phase.moment?.scene;
     const cast=peopleIn(phase);
-    const t=reduced?.5:clamp((pose-.08)/.78);
+    const t=reduced?.5:sceneTime(pose);
     ctx.save();ctx.globalAlpha=alpha;weight=walking?1:alpha;
     stageTransform(scene);
     if(phase.type==='ski') JapanSkiScene.draw(ctx,cast,t,actor);
@@ -285,7 +348,8 @@
       const [set,action]=scenes[scene];
       if(set!=null) scenery(set);
       // The guests reach their marks before the wave and stay there through it.
-      action(cast,phase.meeting?smooth(t/.32):t);
+      if(scene==='newyear') action(cast,sceneTime(pose),reduced);
+      else action(cast,phase.meeting?smooth(t/.32):t);
     } else cast.forEach((person,i)=>actor(person,(i-(cast.length-1)/2)*39,39,52));
     ctx.restore();
   }
@@ -306,7 +370,9 @@
       const localFrame=vehicle.lightClothes ? JapanHongkongScenes.frame(person.slot) : null;
       if(localFrame!=null) {
         if(hongkongSprites.naturalWidth)pen.drawImage(hongkongSprites,localFrame%4*160+46,Math.floor(localFrame/4)*160+2,66,76,x-11,top-22,24,25);
-      } else if(person.slot===4) pen.drawImage(poses,3*160+43,7,73,75,x-11,top-22,24,25);
+      } else if(person.slot===4) {
+        if(winterMother.naturalWidth)pen.drawImage(winterMother,44,6,61,64,x-11,top-22,24,25);
+      }
       else pen.drawImage(walkers,person.slot*160+42,4,70,80,x-11,top-22,24,26);
       pen.restore();
       if(greeting && occupancy[i]>0) {
@@ -461,7 +527,8 @@
     }
     if(moment) {
       const group=JapanHongkongScenes.labels[moment.scene];
-      return [title,group?.text,cast.map(c=>c.label).join(', ')].filter(Boolean).join(' · ');
+      const midnight=moment.scene==='newyear' ? (sceneTime(t)>=midnightStrike?'00.00 – tempelklockan slår':'23.59 – strax före tolvslaget') : null;
+      return [title,midnight,group?.text,cast.map(c=>c.label).join(', ')].filter(Boolean).join(' · ');
     }
     if(p.farewell) return [p.farewell.title,p.place+' → '+p.destination].join(' · ');
     if(resting) return stop.city+' · '+cast.map(person=>person.label).join(', ');

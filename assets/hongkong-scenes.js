@@ -5,7 +5,7 @@ window.JapanHongkongScenes=(()=>{
   function cast(scene,travelers) {
     const couple=travelers.filter(p=>p.slot<2);
     switch(scene) {
-      case 'cha-chaan-teng':return [...couple.filter(p=>p.slot===0),guests[0]];
+      case 'cha-chaan-teng':return [...couple,guests[0]];
       case 'hongkong-dinner':return [...couple,guests[1],guests[2],guests[6],guests[7]];
       case 'hongkong-family':return [...travelers,...guests.slice(3,6)];
       default:return travelers;
@@ -42,14 +42,14 @@ window.JapanHongkongScenes=(()=>{
     }
     const cafe=scene==='cha-chaan-teng';
     if(cafe){
-      box(c,-56,7,112,34,7,'#52857b',ink);
-      for(let x=-46;x<55;x+=11)line(c,x,12,x,34,'#83a59a',1);
+      box(c,-73,7,146,34,7,'#52857b',ink);
+      for(let x=-63;x<72;x+=11)line(c,x,12,x,34,'#83a59a',1);
       box(c,-34,-42,68,20,4,'#396e61',cream);
       c.fillStyle=cream;c.font='bold 14px serif';c.textAlign='center';c.fillText('茶 餐 廳',0,-27);
     }else{
       lantern(c,-59,-34,t);lantern(c,62,-31,t);
     }
-    const marks=cafe?[-31,31]:[-84,-50,-17,17,50,84];
+    const marks=cafe?[-46,0,46]:[-84,-50,-17,17,50,84];
     people.forEach((p,i)=>{
       const bite=Math.sin(Math.PI*3*t+i*1.4);
       actor(p,marks[i],38+(cafe?i%2*2:Math.abs(i-2.5)*3-6)+bite,cafe?57:52,.055*bite,p.slot<2?4+p.slot:'dining');
@@ -60,11 +60,11 @@ window.JapanHongkongScenes=(()=>{
       const x=16+17*Math.sin(Math.PI*t);
       oval(c,x,58,4.6,4.6,'#d87854',ink);line(c,x-3,56,x+3,59,cream,1.2);return;
     }
-    const cafe=scene==='cha-chaan-teng',w=cafe?43:92;
+    const cafe=scene==='cha-chaan-teng',w=cafe?58:92;
     for(const x of [-w*.69,w*.69])box(c,x-2,38,4,15,1,'#825f48');
     if(cafe)box(c,-w,26,w*2,15,4,'#e5d7b6',ink);
     else oval(c,0,33,w,12,'#bb6c51',ink);
-    for(const x of (cafe?[-22,23]:[-76,-47,-18,18,47,76])){
+    for(const x of (cafe?[-40,0,40]:[-76,-47,-18,18,47,76])){
       oval(c,x,33,7,2,'#fff2ce',ink);
       box(c,x-4,27,8,5,2,'#e4eee1',ink);oval(c,x,27,3.8,1.2,tea);
     }
@@ -75,7 +75,7 @@ window.JapanHongkongScenes=(()=>{
   }
   // Center each tag below its guests, clear of the table legs and the child's ball.
   const labels={
-    'cha-chaan-teng':{text:'Gustafs lärare',x:31,y:58},
+    'cha-chaan-teng':{text:'Gustafs lärare',x:46,y:58},
     'hongkong-dinner':{text:'Rebeccas vänner',x:34,y:58},
     'hongkong-family':{text:'Rebeccas familj',x:32,y:67}
   };

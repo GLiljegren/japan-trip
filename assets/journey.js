@@ -85,6 +85,9 @@ function load(data){trip=format.parse(data);
    if(arrival.hongkongNote==="Vi provar dim sum i Hongkong. Gustaf äter på en cha chaan teng (茶餐廳) med sin kantonesisklärare, och vi äter middag med Rebeccas kompisar. När vi träffar familjen ansluter Mamma till resan." || arrival.hongkongNote==null || arrival.hongkongNote==='I Hongkong möter vi Mamma och provar dim sum och andra lokala rätter tillsammans. Gustaf äter också på en cha chaan teng (茶餐廳) med sin kantonesisklärare.' || arrival.hongkongNote==='I Hongkong möter vi Mamma och provar dim sum och andra lokala rätter tillsammans.') {
      arrival.hongkongNote=latest.hongkongNote;
    }
+   const cafe=arrival.hongkongScenes.find(m=>m.scene==='cha-chaan-teng');
+   if(cafe?.caption==="Gustaf och hans kantonesisklärare äter tillsammans på en cha chaan teng (茶餐廳).")cafe.caption=latest.hongkongScenes.find(m=>m.scene==='cha-chaan-teng').caption;
+   if(arrival.hongkongNote==="Gustaf äter på en cha chaan teng (茶餐廳) med sin kantonesisklärare, och vi äter middag med Rebeccas kompisar. När vi träffar familjen ansluter Rebecca's Mamma till resan.")arrival.hongkongNote=latest.hongkongNote;
    const family=arrival.hongkongScenes.find(m=>m.scene==='hongkong-family');
    if(family?.caption==='Vi träffar Rebeccas syster, hennes man och deras tvååring tillsammans med Mamma.')family.caption=latest.hongkongScenes.find(m=>m.scene==='hongkong-family').caption;
    if(arrival.caption==='Gustaf och Rebecca flyger från Sverige den 13 december. I Hongkong möter vi Mamma och provar dim sum och andra lokala rätter tillsammans. Den 17 december landar vi alla tre på Narita kl. 15.10.' || arrival.caption==='Gustaf och Rebecca flyger från Sverige till Hongkong. Där möter de Mamma och alla tre fortsätter till Tokyo. Landning på Narita den 17 december kl. 15.10.') arrival.caption=latest.caption;
@@ -440,7 +443,8 @@ function scrollToPosition(position,behavior='instant') {
 window.addEventListener('japan-show-scene',event=>scrollToPosition(event.detail));
 function journeyLinks() {
   return {resstart:0,mamma:timeline.scenePosition('hongkong-family') ?? timeline.scenePosition('hongkong'),'cha-chaan-teng':timeline.scenePosition('cha-chaan-teng'),hongkongsmiddag:timeline.scenePosition('hongkong-dinner'),familjetraff:timeline.scenePosition('hongkong-family'),'petter-och-tam':timeline.scenePosition('friends'),
-    'hej-da-mamma':timeline.scenePosition('narita-goodbye'),'hej-da-petter-och-tam':timeline.scenePosition('haneda-goodbye'),
+    'hej-da-mamma':timeline.scenePosition('narita-goodbye'),'hej-da-petter-och-tam':timeline.scenePosition('haneda-goodbye'),'jul-i-kyoto':timeline.scenePosition('christmas'),
+    'nyar-vid-zojoji':timeline.scenePosition('newyear'),
     narita:timeline.farewellPosition,haneda:timeline.liftPosition,takamatsu:timeline.scenePosition('harbour'),nara:timeline.scenePosition('deer'),skidbussen:timeline.skiPosition,hemresan:timeline.homePosition,avskedet:timeline.farewellPosition};
 }
 function openJourneyLink() {
