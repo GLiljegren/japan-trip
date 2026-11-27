@@ -1,0 +1,198 @@
+JAPAN ITINERARY — FILE FORMAT v1
+
+Start with itinerary.json (your eleven-stop December 2026–January 2027 trip) or stop-template.json
+(one example stop). Dates currently use 2026; change the year if needed.
+Copy stop objects inside the stops list to add destinations, in travel order.
+
+HOW TO USE
+1. Edit the JSON file in a text editor, preserving quotes and commas.
+2. Select "Resbok → Resplan → Öppna JSON" on the site, then select your JSON file.
+3. The map, train route, dates, photos and budget update.
+4. "Aktiviteter & restauranger" opens the plan for the current stop.
+5. "Hämta JSON" exports the itinerary, including edited hotel prices.
+Use public information only, including in notes and pictures. Keep booking codes,
+PINs, seat assignments, guest contact details and invitation links outside this file.
+Only fields in the public itinerary format are imported and exported.
+Before publishing, run node scripts/check-public-itinerary.cjs from the project folder.
+It checks the three shipped JSON files and the bundled default itinerary.
+The file is read locally and saved in this browser. No server is needed.
+Changes to a JSON file on disk require selecting the file again.
+Reload itinerary.json to restore the original route. You can also send the
+file in this chat for editing.
+
+TRIP FIELDS
+version       Required. Always 1.
+title         Required. Trip title.
+currency      Required. SEK, JPY, HKD, EUR, USD, GBP, NOK or DKK.
+travelers     Optional. Number of people, or null when unknown.
+foodIdeas     Optional [{group, name, url?}] for the Matlistan page.
+stops         Required. 1–50 stops, ordered by startDate.
+
+EACH STOP
+id            Optional but recommended. Unique, e.g. "tokyo-ginza".
+city          Required. City/area name, e.g. "Tokyo".
+startDate     Required. Arrival date, YYYY-MM-DD.
+endDate       Required. Departure date, YYYY-MM-DD; later than startDate.
+label         Optional short chapter title, e.g. "Hot springs".
+coordinates   {"longitude":139.69171,"latitude":35.6895}
+              Optional for Tokyo, Hakone, Osaka and Kyoto. Required for other
+              destinations in Japan. These locate the stop, not each venue.
+hotel         Required object; see below.
+sceneImage    Optional photo object, or null. Main atmosphere image.
+activities    Optional list of activity objects. Use [] when empty.
+restaurants   Optional list of restaurant objects. Use [] when empty.
+transportToNext Optional transport object, or null at the final stop.
+notes         Optional free text shown in the stop plan.
+
+HOTEL
+name          Required.
+cost          Total for the ENTIRE STAY and ALL TRAVELERS, in costCurrency
+              (falls back to trip.currency if omitted).
+              A number (e.g. 3400), or null when unknown.
+              Do not enter a nightly or per-person rate.
+costCurrency  Optional original currency, e.g. "JPY", "SEK" or "HKD".
+paymentStatus Optional "paid", "unpaid" or "unknown".
+costEstimated Optional true for an approximate amount.
+checkIn       Optional HH:MM hotel check-in time supplied by your booking.
+checkOut      Optional HH:MM hotel check-out time.
+checkInNotes / checkOutNotes Optional qualifiers, e.g. "Before 11:00".
+breakfast     Optional {startTime, endTime, notes}.
+booking       Optional {provider, url}. Use a public provider or property page.
+address       Optional. Displayed in the hotel drawer.
+url           Optional. Hotel/booking website link.
+photo         Optional photo object, or null. Small overlapping hotel photo.
+
+ACTIVITIES AND RESTAURANTS
+name          Required for each list item.
+date          Optional YYYY-MM-DD, within this stop's dates.
+time          Optional 24-hour HH:MM (e.g. "19:30"), or null.
+cost          Optional group cost/estimate in costCurrency, or null.
+costCurrency / paymentStatus / costEstimated Same as hotel.
+costPerPerson Optional per-person price; NOT included in group totals.
+endTime       Optional HH:MM end time.
+openingTime   Optional HH:MM opening time (not a reservation).
+meetingPoint  Optional meeting address or landmark.
+url           Optional booking/menu/information link.
+notes         Optional free text.
+reservationStatus Optional restaurant text, e.g. "booked" or "not booked".
+
+TRANSPORT TO NEXT STOP
+mode          "train", "bus", "flight", "ferry", "car", "stay" (hotel change), or null when undecided.
+              "Shinkansen" is accepted as a train alias.
+              Choose this in the stop's plan panel or edit the JSON file.
+              It applies from this stop to the next stop.
+cost          Optional total group cost in costCurrency, or null.
+costCurrency  Optional currency override.
+date / departureTime / arrivalTime Optional date and local HH:MM times.
+operator      Optional airline / ferry / railway name.
+segments      Optional list of connecting services, origin and destination.
+options       Optional possible modes; mode stays null until decided.
+booking / checkedBaggageKg Optional booking and luggage details.
+notes         Optional departure time, station names, ticket details etc.
+waypoints     Optional list of longitude/latitude objects for the illustrated
+              route. Omit to connect destinations directly. Not actual
+              turn-by-turn rail directions.
+
+PHOTO OBJECTS (hotel.photo / sceneImage / activities[].photo / restaurants[].photo)
+src           Required when providing a photo. An https:// image URL, or a
+              file already in the site's assets/ folder.
+              Example: "assets/hotel-monterey.webp".
+              Loading JSON does not copy photo files.
+alt           Optional image description.
+source        Optional credited webpage. The hotel stamp opens its drawer.
+credit        Optional photographer/provider attribution, shown in drawers.
+verifiedOn    Optional YYYY-MM-DD source-check date.
+rights        Optional rights note. Attribution is not publication permission.
+panel         Optional 0–3, only for the existing four-panel scene image.
+              Omit for a normal single photograph.
+External images need internet access and may be blocked by their provider.
+They are linked directly, not copied into this project. Failed photos hide
+without preventing access to the venue's website. Copyright stays with the
+provider: obtain permission or replace with licensed images before public use.
+Activity/restaurant photos do not replace the anime destination illustrations.
+The experiences stamp uses the first activity photo at the current stop,
+falling back to restaurant photos. If a photo fails, the next is tried.
+Only after all choices fail (or none exist) is the illustrated icon shown.
+
+VENUE LINKS AND NOTICES
+url           Venue website, official tourism page or existing booking link.
+websiteLabel  Optional qualifier, e.g. "Area guide — branch undecided".
+links         Optional [{label, url}] for public venue and menu pages.
+notice        Optional {text, url, checkedOn}; shown as a source-linked warning.
+Research does not turn tentative venues into bookings or move planned dates.
+mediaRevision Internal media-refresh version; omit for a custom itinerary.
+
+COST AND DATE RULES
+Each entry uses costCurrency, falling back to trip.currency.
+Budget totals are kept separate by currency; there is no currency conversion.
+Per-person prices are excluded from group totals even if travelers is known.
+The budget displays costs and estimates, not who paid or how to split them.
+Optional paymentStatus metadata is preserved in JSON but not shown.
+Source times and future flight details come from your document, not live verification.
+Hotel, activity, restaurant and transport costs are summed once per entry.
+Use null for unknown costs, 0 for confirmed free/included items.
+Avoid counting a meal twice if it is included in the hotel price.
+Unpriced items are excluded from the total and counted separately.
+Stops must not overlap; checkout and next arrival on the same day is OK.
+
+VEHICLE CHANGES
+Each scene has a separate scroll interval. The camera stays at the stop for
+the activity while travelers walk between their places and the vehicle door.
+During domestic rides the camera follows the vehicle and frames short legs
+more closely than long ones. The Osaka farewell flight holds a fixed cruise zoom.
+Scroll backwards to replay any phase. The regular train is a two-car local
+train. On the booked return from Takamatsu it represents the Marine Liner
+until Okayama, where the model changes directly into the Tokyo Shinkansen.
+Destination cards show the illustrated place image. Activities and their scenery
+appear once, on the map. During a platform walk the camera pans with the group.
+It holds its close view until the last passenger is aboard. The opening and
+homeward flights share the atlas. An arrival postcard with origin "Sverige"
+adds the flight to Hongkong before the Japan itinerary. Its joiningInHongkong
+list names the people waiting there. The flight has no assumed departure date.
+#haneda opens the ground-to-plane wave at liftoff. #hemresan opens the flight via Frankfurt. #narita and #avskedet open the two-plane wave on December 21 before the camera follows the Osaka flight.
+transport-demo.json demonstrates train -> bus -> train. Load it using
+"Resbok → Resplan → Öppna JSON" to preview both changes without editing your original trip.
+
+PENDING FINAL STOP
+Use "status": "pending" for a final TBD destination with coordinates: null.
+It appears in the timeline but has no map pin or invented route.
+For example: January 1–4, city "TBD", hotel.name "TBD".
+When you decide, remove status or set it to "confirmed", fill in the city,
+coordinates and hotel, and load the updated file.
+Unset transport legs use a train as a visual placeholder until you select a
+mode. This does not change the transport choice in your itinerary file.
+Flight legs use the original airplane model, raised 30px above its shadow.
+Ferry legs use a cream-and-red ferry marker. On car legs the marker hides
+while the map still follows the illustrated route.
+
+MINIMAL STOP
+Only city, startDate, endDate and hotel.name are needed, plus coordinates if
+the city is not built in. Optional lists and photos can be omitted.
+The trip-level version, title, currency and stops fields are still required.
+
+PERSONAL POSTCARDS
+The optional party list holds a display name (label), portrait and optional returnDate and returnTo.
+A postcard has stopId, date (within that stop), kind, title and caption.
+The illustrated kinds are arrival, departure, farewell, christmas, ferry, temple and ski.
+A postcard opens its date in Resboken. A farewell at the destination of a
+matching flight leg also shows the second plane on that leg. In this trip the
+two plane labels represent the couple flying to Osaka and Mamma flying home.
+
+DAY TRIPS ON THE MAP
+A dated activity can include an excursion with city, coordinates, outbound
+and inbound transport objects (e.g. {"mode":"bus"}), plus optional sceneImage,
+highlight and returnHighlight. The map adds a day-trip stop and a return
+to the original city. The parent stop keeps its full hotel booking and cost.
+See the January 2 activity in itinerary.json for the Tokyo–Yuzawa round trip.
+
+SCROLL SCENES
+mapScenes is an optional, ordered list on a stay. Each entry has a date
+within the stay, a scene key and a Swedish title. The order in the list
+sets the playback order. For a day trip, scenes before departure go on
+the first map chapter and those after return go on the return chapter.
+Guests named in visitingFriends accompany the group from their meeting scene
+through the stay, including the ski outing, the return, and karaoke.
+See itinerary.json for the included scenes and examples.
+
+Use transportToNext.mode "stay" for a hotel change within the same city.
+The hotel card changes without a vehicle. Excursions keep their own transport.

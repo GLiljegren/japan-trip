@@ -1,0 +1,153 @@
+.top .book-trigger {background:#f7f0df;color:#1f4139;border-color:#f7f0df}
+#resbok {width:min(610px,calc(100vw - 24px));max-height:88dvh;margin:auto;padding:0 26px 24px;color:#173830;background:#faf5e9;border:1px solid #fff9;border-radius:18px;box-shadow:0 26px 90px #0b292e59;overscroll-behavior:contain;scrollbar-color:#91a998 transparent}
+#resbok::backdrop {background:#1028259e;backdrop-filter:blur(5px)}
+.book-head,.book-tabs,.book-date-nav {display:flex;align-items:center}
+.book-head {justify-content:space-between;padding:18px 0 12px}
+.book-head h2,.book-cover h3 {font:500 36px/1.1 'Playfair Display',Georgia,serif;margin:0}
+#resbok button,.file-button {cursor:pointer;color:inherit}
+#book-close,.book-date-nav button {border:1px solid #183c3529;border-radius:50%;background:transparent;width:38px;height:38px;font-size:20px}
+.book-tabs {border-bottom:1px solid #183c3529;gap:16px}
+.book-tabs button {background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 2px;font:600 14px 'Work Sans',sans-serif}
+.book-tabs button[aria-pressed=true] {border-color:#ac422f;color:#953928}
+.book-date-nav {justify-content:space-between;padding:12px 0}
+.book-date-nav input {font:14px 'DM Mono',monospace;border:0;background:transparent;color:inherit}
+.book-date-nav button:disabled {opacity:.3}
+.book-cover {padding:20px;background:#284b42 center/cover;color:#fffdf5;border-radius:8px}
+.book-cover h3 {font-size:clamp(24px,5vw,36px);margin:8px 0}
+.book-cover p {margin:0}.book-cover small,.book-events small {font:12px 'DM Mono',monospace}
+#resbok h4 {font:600 16px 'Work Sans',sans-serif;margin:20px 0 8px}
+.book-events,.book-food {list-style:none;margin:0;padding:0}
+.book-events li,.book-food li {padding:12px 0;border-top:1px solid #17383020}
+.book-events li {display:grid;grid-template-columns:86px 1fr;gap:10px}
+.book-events small {color:#8f402d}.book-events li>div {min-width:0}
+#resbok a {color:inherit;text-underline-offset:3px}
+.book-events li>div>a:not(:first-child),#book-files>a {display:block;margin-top:8px}
+.book-events p,#book-files p {font-size:14px;line-height:1.45;margin:5px 0}
+.book-events .book-warning {color:#85402b}
+.file-button {display:inline-block;font:inherit;background:#e4ebdf;border:1px solid #adbbae;border-radius:8px;padding:9px 14px;margin-top:10px}
+.file-button input {position:absolute;width:1px;height:1px;clip-path:inset(50%)}.file-button:focus-within {outline:2px solid}
+body:has(#resbok[open]) {overflow:hidden}
+@media(max-width:600px){#resbok {padding:0 16px 16px;max-height:88dvh}.book-events li{grid-template-columns:74px 1fr}.book-head h2{font-size:30px}}
+
+/* A book with fixed binding and date controls; only the page turns and scrolls. */
+#resbok {
+  height:min(720px,88dvh); max-height:calc(100dvh - 16px); overflow:hidden;
+  border-radius:14px 24px 24px 14px;
+  border-left:7px solid #376758;
+  box-shadow:inset -4px 0 #e9e0c9,0 3px 0 #d9cfb7,0 6px 0 #eee7d6,0 26px 90px #0b292e59;
+}
+#resbok[open] {display:flex;flex-direction:column}
+.book-head,.book-tabs,.book-date-nav {flex:none}
+#resbok [hidden],#travel-memory[hidden],.flight-label[hidden],#flight-branch[hidden] {display:none}
+#book-content,#book-files {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#92a698 transparent;scrollbar-gutter:stable;padding:4px 10px 12px 0}
+#book-content:focus-visible {outline:2px solid #9d5236;outline-offset:-2px}
+.book-date-nav {border-bottom:1px solid #17383020;margin-bottom:9px}
+#travel-memory {position:absolute;z-index:3;top:90px;left:clamp(24px,4vw,58px)}
+.crew-tag {display:flex;align-items:center;color:#294a40}
+.memory-copy {display:grid;gap:5px}
+.memory-copy small,.crew-tag,.flight-label {font:11px/1.4 'DM Mono',monospace}
+.memory-arrow {align-self:start;color:#83664e;font-size:13px}
+.crew-tag {gap:9px;padding:4px 12px 4px 5px;border-radius:40px;background:#faf2dfee}
+.party-faces,.farewell-portraits {display:inline-flex;align-items:center}
+.party-face {display:block;width:24px;height:29px;object-fit:cover;border:2px solid #fcf5e7;border-radius:50%}
+.party-face+.party-face {margin-left:-5px}
+.wave-heart {font-size:12px;color:#c25338;margin:0 2px}
+.memory-page {display:flex;gap:18px;align-items:center;margin-top:12px;padding:12px;background:#f3ead7;border-radius:7px;border:1px solid #e4d9c4}
+.memory-page .memory-art {width:80px;height:76px;object-fit:contain;mix-blend-mode:multiply}
+#resbok .memory-page h4 {font:500 22px/1.15 'Playfair Display',Georgia,serif;margin:0}
+.memory-page p {font-size:14px;line-height:1.45;margin:0}
+.memory-page small {font-size:11px;color:#526657}
+#flight-branch {width:87px;height:87px}
+.flight-label {position:absolute;top:55%;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:20px;background:#fff8e7;color:#284b42;white-space:nowrap;box-shadow:0 2px 5px #183c342a}
+#flight-branch .flight-label {background:#f3e3e9;color:#583347}
+@media(max-width:700px) {
+  #travel-memory {top:78px;left:24px}
+  .memory-page {gap:9px;padding:9px}
+  .memory-page .memory-art {width:62px;height:62px}
+  #flight-branch {width:70px;height:70px}
+}
+@media(max-height:510px) {
+  #resbok {height:94dvh}
+  .book-head,.book-date-nav {padding:5px 0}
+  .book-head h2 {font-size:24px}
+  #travel-memory {left:auto;right:24px;top:65px}
+}
+.book-cover.book-keepsake {color:#29483d;background:#f4ead6;border:1px solid #dfd2b8}
+.book-keepsake>small {color:#87583e;letter-spacing:.08em}
+.book-keepsake .memory-page {border:0;border-radius:0;border-top:1px dashed #bcaa8e;background:none;margin:12px 0 0;padding:12px 0 0}
+.memory-page .memory-art {mix-blend-mode:darken}
+.waving-hand {display:inline-block;transform-origin:75% 85%;transform:rotate(var(--wave-angle,0deg))}
+#stop-highlight {font:500 clamp(13px,1.3vw,17px)/1.35 'Work Sans',sans-serif;margin:8px 0 0;max-width:34ch;text-wrap:pretty}
+.photo.excursion-art {background-size:contain!important;background-repeat:no-repeat;background-color:#f8efdc}
+
+.train-marker #travel-scene {position:absolute;top:50%;left:50%;width:min(360px,94vw);height:auto;aspect-ratio:360/280;transform:translate(-50%,-50%);pointer-events:none}
+.train-marker #travel-scene[hidden] {display:none}
+.flight-portrait {width:15px;height:17px;vertical-align:middle;object-fit:cover;border-radius:50%}
+@media(max-height:550px) {.train-marker #travel-scene {width:255px}}
+.book-scene-links {display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.book-scene-links button {border:1px solid #adbbae;background:#edf1e5;color:#254c40;border-radius:18px;font:500 12px/1.4 'Work Sans',sans-serif;padding:6px 10px}
+.book-scene-links button:hover {background:#dbe7d8}
+#hotel-stamp-name {display:block;font:600 9px/1.18 'Work Sans',sans-serif;margin:4px 1px 0;color:#25483d}
+#hotel-stamp-name[hidden] {display:none}
+@media(max-width:700px){#hotel-stamp-name {font-size:8px}}
+
+.train-marker {transform:translate(-50%,-50%) scale(var(--scene-scale,1))}
+.open-stop-plan {display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:9px}
+.open-stop-plan .photo {display:block}
+.open-stop-plan .photo[hidden],#memory-stamp [hidden] {display:none}
+.plan-fallback {font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.photo-stack {display:grid;grid-template-columns:100% max-content;align-items:start;column-gap:10px}
+.photo-stack.without-scene {height:auto}
+.photo-stack .stamps,.photo-stack.without-scene .stamps {position:static}
+.stamps {display:flex;flex-direction:column;align-items:flex-start;gap:7px;height:auto}
+.stamps #memory-stamp,.stamps .hotel-snapshot {position:relative;top:auto;left:auto}
+.stamps #memory-stamp {order:-1;width:100%;transform:rotate(-3deg);text-align:center}
+.stamps #memory-stamp:hover,.stamps #memory-stamp:focus-visible {transform:rotate(0deg)}
+.stamps .hotel-snapshot {align-self:flex-end}
+#memory-stamp span {margin:0}
+#memory-title {display:block;margin:4px 2px 0;color:#294a40;font:600 11px/1.13 'Work Sans',sans-serif;text-wrap:balance;overflow-wrap:anywhere}
+#memory-vignette {height:43px;background:#f3ead8}
+#memory-vignette .memory-art {height:100%;object-fit:contain;mix-blend-mode:darken}
+#memory-vignette .farewell-portraits,#memory-vignette .party-faces {display:inline-flex;align-items:center}
+#memory-vignette .farewell-portraits {height:100%}
+#memory-vignette .party-face {width:20px;height:24px}
+@media(max-width:700px) {
+  .photo-stack {column-gap:8px}
+  #memory-stamp img:not(.party-face),#memory-vignette {height:36px}
+  #memory-title {font-size:10px}
+  .stamps {gap:5px}
+}
+
+.homeward-ticket,#memory-stamp .homeward-ticket {display:inline-flex;align-items:center;justify-content:center;gap:5px;height:100%;padding:3px 6px}
+.memory-page .homeward-ticket {min-width:67px}
+.ticket-plane {color:#396858;font-size:20px}
+
+.story[data-hotel-change] {opacity:1;translate:none}
+.story[data-hotel-change] :is(#hotel-snapshot,#date) {opacity:var(--story-opacity,1)}
+
+#camera :is(.city-label,.city-dot,.route-base,.route-drawn) {opacity:var(--domestic-ink,1)}
+.flight-guide,.flight-ink {fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.flight-guide {stroke:#53756c;stroke-width:1.6;stroke-dasharray:3 6}
+.flight-ink {stroke:#be5741;stroke-width:2.4}
+.flight-pin circle {fill:#fff7e4;stroke:#345348;stroke-width:2}
+.flight-pin text {font:600 13px 'Work Sans',sans-serif;fill:#27473d;stroke:#f3ecde;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.open-stop-plan {position:relative;isolation:isolate;overflow:hidden}
+
+.postcard-reveal {display:grid;grid-template-rows:var(--card-rows,1fr)}
+.postcard-wrap {min-height:0;opacity:var(--card-opacity,1)}
+.postcard-wrap[inert] {visibility:hidden}
+
+.flight-ink.mother-route {stroke:#96546f}
+.flight-guide.mother-route {stroke:#936976}
+#osaka-passengers {top:calc(50% + 8px)}
+#flight-branch #mother-window {position:absolute;width:64px;height:58px;left:50%;top:calc(50% - var(--cabin-height,30px) - 8px);transform:translate(-50%,-100%)}
+#flight-branch #mother-window[hidden] {display:none}
+
+#journey {position:relative}
+.journey-anchor {position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+
+#camera .route-base {stroke-width:calc(1.25px * var(--map-unit,1));stroke-dasharray:calc(.5px * var(--map-unit,1)) calc(4px * var(--map-unit,1))}
+#camera .route-drawn {stroke-width:calc(1.4px * var(--map-unit,1))}
+#camera .land {stroke-width:calc(.5px * var(--map-unit,1))}
+#camera .current-station .city-dot {fill:var(--red);stroke:#fff7e4}
+#camera .current-station .city-label {fill:#913f30;font-weight:700}
