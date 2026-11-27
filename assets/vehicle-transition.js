@@ -1,5 +1,5 @@
 (function(root){
-  function mode(value){const key=String(value??'train').trim().toLowerCase();if(key==='none')return 'none';if(key==='flight')return 'flight';if(['train','rail','shinkansen','tåg'].includes(key))return 'train';if(['bus','buss'].includes(key))return 'bus';throw new Error('Transport mode must be train, bus or flight (Shinkansen is also accepted).');}
+  function mode(value){const key=String(value??'train').trim().toLowerCase();if(key==='none')return 'none';if(key==='flight'||key==='ferry')return key;if(['train','rail','shinkansen','tåg'].includes(key))return 'train';if(['bus','buss'].includes(key))return 'bus';throw new Error('Transport mode must be train, bus or flight (Shinkansen is also accepted).');}
   const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
   function state(progress,modes,scrollLength,reducedMotion=false){
     if(!modes.length)return {kind:'train',scale:0,jump:0};

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "title": "Japan / December–January",
+  "title": "Japan · vinterresan",
   "currency": "SEK",
   "travelers": null,
   "stops": [
@@ -35,11 +35,18 @@
       },
       "activities": [
         {
-          "name": "Arrival at Narita Airport (NRT)",
+          "name": "Flyg från Hongkong till Tokyo, Japan",
           "date": "2026-12-17",
           "cost": null,
           "time": "15:10",
-          "type": "arrival"
+          "type": "arrival",
+          "links": [
+            {
+              "label": "Visit Japan Web",
+              "url": "https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/"
+            }
+          ],
+          "notes": "Gustaf, Rebecca och Mamma landar på Narita kl. 15.10."
         },
         {
           "name": "Marunouchi Naka-Dori illuminations and Christmas market",
@@ -69,6 +76,13 @@
             "verifiedOn": "2026-10-02",
             "rights": "Provider-owned photo; republication permission not verified."
           }
+        },
+        {
+          "date": "2026-12-17",
+          "name": "Flygbuss från Narita",
+          "cost": null,
+          "costPerPerson": 1500,
+          "costCurrency": "JPY"
         }
       ],
       "restaurants": [
@@ -125,7 +139,24 @@
             "latitude": 35.23333
           }
         ]
-      }
+      },
+      "mapScenes": [
+        {
+          "date": "2026-12-17",
+          "scene": "narita",
+          "title": "Från Hongkong till Tokyo, Japan"
+        },
+        {
+          "date": "2026-12-17",
+          "scene": "ginza",
+          "title": "Ginza i vinterljus"
+        },
+        {
+          "date": "2026-12-17",
+          "scene": "ramen",
+          "title": "Tokyo Ramen Street"
+        }
+      ]
     },
     {
       "id": "hakone",
@@ -156,15 +187,20 @@
         "checkOutNotes": "Before 11:00",
         "booking": {
           "provider": "Japanican",
-          "url": "https://www.japanican.com/",
-          "reference": "634399799"
+          "url": "https://www.japanican.com/"
         }
       },
       "sceneImage": {
         "src": "assets/anime-hakone-v3.png",
         "alt": "Illustration of Hakone's red lakeside torii gate at Lake Ashi, calm pale-blue water, layered blue-green hills and Mount Fuji's white peak in the distance. A few soft pine-tree silhouettes. Torii gate and Fuji instantly readable."
       },
-      "activities": [],
+      "activities": [
+        {
+          "date": "2026-12-18",
+          "name": "Bada i onsen på Mizunooto",
+          "cost": null
+        }
+      ],
       "restaurants": [],
       "notes": "",
       "transportToNext": {
@@ -189,7 +225,15 @@
             "latitude": 35.6895
           }
         ]
-      }
+      },
+      "highlight": "Ett varmt onsenbad i Hakone.",
+      "mapScenes": [
+        {
+          "date": "2026-12-18",
+          "scene": "onsen",
+          "title": "Ett varmt bad på Mizunooto"
+        }
+      ]
     },
     {
       "id": "tokyo-shinjuku",
@@ -333,6 +377,12 @@
           "date": "2026-12-21",
           "cost": null,
           "time": "15:00"
+        },
+        {
+          "date": "2026-12-21",
+          "name": "Mamma flyger hem till Hongkong",
+          "notes": "Vi tar farväl i Tokyo och fortsätter själva till Osaka.",
+          "cost": null
         }
       ],
       "restaurants": [
@@ -344,10 +394,6 @@
           "costCurrency": "JPY",
           "costPerPerson": 13000,
           "reservationStatus": "booked",
-          "reservation": {
-            "reference": "GTTUR9T36P",
-            "name": "Rebecca Hui"
-          },
           "url": "https://ginzahappo-shinjuku.owst.jp/",
           "notes": "120-minute buffet; over 150 seafood, yakiniku, Japanese, Western and Chinese dishes including king crab; unlimited alcoholic drinks. ¥13,000 per person; group size not supplied.",
           "photo": {
@@ -398,7 +444,19 @@
         },
         "checkedBaggageKg": 20,
         "notes": "Jetstar flight 18:40–20:25, booked via Gotogate. 20 kg checked luggage. Osaka arrival airport not specified."
-      }
+      },
+      "mapScenes": [
+        {
+          "date": "2026-12-19",
+          "scene": "shinjuku",
+          "title": "Kvällspromenad i Shinjuku"
+        },
+        {
+          "date": "2026-12-20",
+          "scene": "fuji",
+          "title": "Fuji från Kawaguchiko"
+        }
+      ]
     },
     {
       "id": "osaka",
@@ -433,25 +491,38 @@
       },
       "activities": [
         {
-          "name": "Osaka — free day",
-          "date": "2026-12-22",
-          "cost": null,
-          "notes": "Plans to be decided."
-        },
-        {
-          "name": "Osaka — free day",
+          "name": "Streetfood i Dōtonbori",
           "date": "2026-12-23",
           "cost": null,
-          "notes": "Plans to be decided."
+          "notes": "Vi provar takoyaki och väljer fler små rätter längs vägen."
         }
       ],
-      "restaurants": [],
+      "restaurants": [
+        {
+          "date": "2026-12-22",
+          "name": "Överraskningsmiddag ♥",
+          "cost": null
+        }
+      ],
       "notes": "",
       "transportToNext": {
         "mode": null,
         "cost": null,
         "notes": ""
-      }
+      },
+      "highlight": "Streetfood längs Dōtonbori.",
+      "mapScenes": [
+        {
+          "date": "2026-12-22",
+          "scene": "surprise",
+          "title": "Överraskningsmiddag"
+        },
+        {
+          "date": "2026-12-23",
+          "scene": "streetfood",
+          "title": "Takoyaki i Dōtonbori"
+        }
+      ]
     },
     {
       "id": "kyoto",
@@ -492,6 +563,13 @@
       },
       "activities": [
         {
+          "date": "2026-12-25",
+          "name": "Kimono hos Rika Wafuku · 梨花和服 京都駅前店",
+          "cost": 17000,
+          "time": "10:00",
+          "costCurrency": "JPY"
+        },
+        {
           "name": "Kitano Tenmangu — Shimai Tenjin market (終天神市)",
           "date": "2026-12-25",
           "cost": null,
@@ -504,9 +582,20 @@
             "verifiedOn": "2026-10-02",
             "rights": "Provider-owned photo; republication permission not verified."
           }
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Besöka tempel i Kyoto",
+          "cost": null,
+          "notes": "Vilket tempel vi går till bestämmer vi på plats."
         }
       ],
       "restaurants": [
+        {
+          "date": "2026-12-24",
+          "name": "Lunch på Kani Dōraku Kyoto Honten · かに道楽 京都本店",
+          "cost": null
+        },
         {
           "name": "Hotel breakfast",
           "date": "2026-12-25",
@@ -516,10 +605,9 @@
           "notes": "Go before 08:00 to avoid crowds. Breakfast cost/inclusion not specified; no extra amount counted."
         },
         {
-          "name": "KFC?",
+          "name": "Julkyckling på KFC",
           "date": "2026-12-25",
-          "cost": null,
-          "reservationStatus": "tentative"
+          "cost": null
         },
         {
           "name": "Hotel breakfast",
@@ -535,7 +623,20 @@
         "mode": null,
         "cost": null,
         "notes": ""
-      }
+      },
+      "highlight": "Tempelbesök och jul i Kyoto.",
+      "mapScenes": [
+        {
+          "date": "2026-12-24",
+          "scene": "kyoto",
+          "title": "Bland templen i Kyoto"
+        },
+        {
+          "date": "2026-12-25",
+          "scene": "christmas",
+          "title": "Julkyckling efter marknaden"
+        }
+      ]
     },
     {
       "id": "nara",
@@ -575,6 +676,18 @@
           "date": "2026-12-26",
           "cost": null,
           "notes": "Bath house to be chosen."
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Hämta QR-koden för Jumbo Ferry",
+          "cost": null
+        },
+        {
+          "date": "2026-12-26",
+          "name": "Träffa sikahjortarna i Nara-parken",
+          "cost": null,
+          "url": "https://www.pref.nara.jp/site/park/1232.html",
+          "notes": "Vi promenerar bland de vilda hjortarna. Parken ber besökare att låta dem vara ifred från klappar."
         }
       ],
       "restaurants": [],
@@ -583,7 +696,15 @@
         "mode": null,
         "cost": null,
         "notes": ""
-      }
+      },
+      "highlight": "På promenad bland sikahjortarna.",
+      "mapScenes": [
+        {
+          "date": "2026-12-26",
+          "scene": "deer",
+          "title": "Ett möte med Naras hjortar"
+        }
+      ]
     },
     {
       "id": "kobe",
@@ -617,28 +738,20 @@
         "src": "assets/anime-kobe-v3.png",
         "alt": "Illustration of Kobe's red hourglass-shaped Port Tower beside the harbor, with the simple white curved sculptural Maritime Museum roof nearby. Pale turquoise water and one distant mountain shape, soft pastel sky."
       },
-      "activities": [],
+      "activities": [
+        {
+          "date": "2026-12-28",
+          "name": "Buss till färjeterminalen",
+          "cost": null,
+          "time": "10:35"
+        }
+      ],
       "restaurants": [
         {
-          "name": "Ishidaya Sannomiya Main Store (石田屋 三宮本店)",
+          "name": "Kobe Beef Steak Restaurant Mouriya Sannomiya",
           "date": "2026-12-27",
           "cost": null,
-          "url": "https://akr0641321725.owst.jp/",
-          "notes": "Dinner.",
-          "photo": {
-            "src": "https://cdn.r-corona.jp/prd.rb.r-corona.jp/assets/site_files/90xktqi3/69081479/ikqy.jpg",
-            "source": "https://akr0641321725.owst.jp/",
-            "credit": "Sumiyakiniku Ishidaya Honten",
-            "alt": "Ishidaya Honten restaurant",
-            "verifiedOn": "2026-10-02",
-            "rights": "Provider-owned photo; republication permission not verified."
-          }
-        },
-        {
-          "name": "Kobe Beef Steak Restaurant Mouriya Sannomiya",
-          "date": "2026-12-28",
-          "cost": null,
-          "notes": "Lunch.",
+          "notes": "Kobe-wagyu till middag på Mouriya Sannomiya. No. 1 Kishi Building, 3F, 1-9-9 Kitanaga-dori, Chuo-ku, Kobe 650-0012.",
           "url": "https://www.mouriya.co.jp/en/sannomiya",
           "photo": {
             "src": "https://www.mouriya.co.jp/wp/wp-content/themes/mouriya/img/sannomiya_photo1.webp",
@@ -647,22 +760,61 @@
             "alt": "Mouriya Sannomiya restaurant",
             "verifiedOn": "2026-10-02",
             "rights": "Provider-owned photo; republication permission not verified."
-          }
+          },
+          "time": "19:00"
         }
       ],
       "notes": "",
       "transportToNext": {
-        "mode": null,
-        "cost": null,
-        "options": [
-          "ferry",
-          "bus",
-          "car"
-        ],
+        "mode": "ferry",
+        "operator": "Jumbo Ferry",
+        "date": "2026-12-28",
+        "departureTime": "11:20",
+        "arrivalTime": "16:05",
+        "cost": 9860,
+        "costCurrency": "JPY",
+        "paymentStatus": "paid",
         "url": "https://ferry.co.jp/en/sea_route/kobe-takamatsu/",
-        "videoURL": "https://www.youtube.com/watch?v=omcvWzctNDU",
-        "notes": "Kobe → Takamatsu: Jumbo Ferry, or bus / rental car. Not decided."
-      }
+        "notes": "Kobe → Takamatsu. Buss till terminalen 10:35. Färjan går 11:20 och kommer fram 16:05.",
+        "waypoints": [
+          {
+            "latitude": 34.58,
+            "longitude": 135.16
+          },
+          {
+            "latitude": 34.59,
+            "longitude": 135.02
+          },
+          {
+            "latitude": 34.61,
+            "longitude": 135.01
+          },
+          {
+            "latitude": 34.59,
+            "longitude": 134.8
+          },
+          {
+            "latitude": 34.52,
+            "longitude": 134.57
+          },
+          {
+            "latitude": 34.42,
+            "longitude": 134.4
+          },
+          {
+            "latitude": 34.35,
+            "longitude": 134.1
+          }
+        ]
+      },
+      "highlight": "Kobe-wagyu på Mouriya Sannomiya.",
+      "mapScenes": [
+        {
+          "date": "2026-12-27",
+          "scene": "wagyu",
+          "title": "Wagyu vid stekbordet i Kobe"
+        }
+      ]
     },
     {
       "id": "takamatsu",
@@ -676,7 +828,7 @@
       },
       "hotel": {
         "name": "Kamome Jyuku",
-        "cost": null,
+        "cost": 2500,
         "address": "",
         "url": "https://www.airbnb.se/rooms/43071977",
         "photo": {
@@ -687,15 +839,15 @@
           "verifiedOn": "2026-10-02",
           "rights": "Provider-owned photo; republication permission not verified."
         },
-        "costCurrency": "JPY",
+        "costCurrency": "SEK",
         "checkIn": "15:00",
         "checkInNotes": "From 15:00",
         "checkOut": "10:00",
         "notes": "Kamome 2 — Airbnb listing supplied in itinerary.",
         "booking": {
-          "provider": "Airbnb",
-          "invitationURL": "https://www.airbnb.com/l/3nHLeIjB?s=67&unique_share_id=055a03e9-3b7d-4577-810a-64139f89342f"
-        }
+          "provider": "Airbnb"
+        },
+        "paymentStatus": "paid"
       },
       "sceneImage": {
         "src": "assets/anime-takamatsu-v3.png",
@@ -749,6 +901,16 @@
             "verifiedOn": "2026-10-02",
             "rights": "Provider-owned photo; republication permission not verified."
           }
+        },
+        {
+          "date": "2026-12-30",
+          "name": "Boka Marine Liner-biljetten och åk tidigt till Okayama",
+          "cost": null
+        },
+        {
+          "date": "2026-12-29",
+          "name": "Ta det lugnt och läsa i Takamatsu",
+          "cost": null
         }
       ],
       "restaurants": [
@@ -756,7 +918,7 @@
           "name": "Sanuki udon",
           "date": "2026-12-29",
           "cost": null,
-          "notes": "Meal inspired by the book; restaurant to be chosen.",
+          "notes": "En skål lokala udonnudlar, precis som i boken.",
           "url": "https://www.my-kagawa.jp/en/see-and-do/10132",
           "websiteLabel": "Official udon guide — restaurant undecided"
         },
@@ -769,7 +931,7 @@
       "notes": "",
       "transportToNext": {
         "mode": "train",
-        "cost": null,
+        "cost": 2800,
         "via": "Okayama",
         "segments": [
           {
@@ -785,8 +947,67 @@
             "to": "Tokyo"
           }
         ],
-        "notes": "Marine Liner from Takamatsu to Okayama; transfer to Sanyo / Tokaido Shinkansen (e.g. Nozomi) to Tokyo."
-      }
+        "notes": "Åk tidigt från Takamatsu. Boka biljetten för Marine Liner till Okayama (cirka 55 minuter över Seto-bron). Byt till Shinkansen mot Tokyo. 2 800 SEK gäller sträckan Okayama–Tokyo via Klook.",
+        "costCurrency": "SEK",
+        "paymentStatus": "paid",
+        "date": "2026-12-30",
+        "waypoints": [
+          {
+            "latitude": 34.33,
+            "longitude": 133.86
+          },
+          {
+            "latitude": 34.45,
+            "longitude": 133.81
+          },
+          {
+            "latitude": 34.66,
+            "longitude": 133.92
+          },
+          {
+            "latitude": 34.78,
+            "longitude": 134.68
+          },
+          {
+            "latitude": 34.73,
+            "longitude": 135.5
+          },
+          {
+            "latitude": 35,
+            "longitude": 135.77
+          },
+          {
+            "latitude": 35.17,
+            "longitude": 136.88
+          },
+          {
+            "latitude": 34.98,
+            "longitude": 138.38
+          },
+          {
+            "latitude": 35.47,
+            "longitude": 139.61
+          }
+        ]
+      },
+      "highlight": "Läsdagar och skålar med Sanuki-udon.",
+      "mapScenes": [
+        {
+          "date": "2026-12-28",
+          "scene": "harbour",
+          "title": "I land i Takamatsu"
+        },
+        {
+          "date": "2026-12-29",
+          "scene": "reading",
+          "title": "En lässtund i Takamatsu"
+        },
+        {
+          "date": "2026-12-29",
+          "scene": "udon",
+          "title": "Sanuki-udon tillsammans"
+        }
+      ]
     },
     {
       "id": "tokyo-ueno",
@@ -847,10 +1068,17 @@
       "restaurants": [],
       "notes": "",
       "transportToNext": {
-        "mode": null,
+        "mode": "stay",
         "cost": null,
-        "notes": ""
-      }
+        "notes": "Hotellbyte i Tokyo till KOKO HOTEL Shimbashi Onarimon."
+      },
+      "mapScenes": [
+        {
+          "date": "2026-12-30",
+          "scene": "ueno",
+          "title": "Framme i Ueno efter tågresan"
+        }
+      ]
     },
     {
       "id": "tokyo-onarimon",
@@ -908,7 +1136,7 @@
           "websiteLabel": "Official store list — branch undecided"
         },
         {
-          "name": "Zojo-ji temple",
+          "name": "Nyårsafton vid Zōjō-ji",
           "date": "2026-12-31",
           "cost": null,
           "time": "20:00",
@@ -921,6 +1149,13 @@
             "verifiedOn": "2026-10-02",
             "rights": "Provider-owned photo; republication permission not verified."
           }
+        },
+        {
+          "date": "2026-12-31",
+          "name": "Nyårsnatt på WOMB?",
+          "cost": null,
+          "reservationStatus": "tentative",
+          "url": "https://www.womb.co.jp/en/events/123126"
         }
       ],
       "restaurants": [
@@ -942,41 +1177,52 @@
             "url": "https://www.nezu-muse.or.jp/en/visit/cafe/",
             "checkedOn": "2026-10-02"
           }
-        },
-        {
-          "name": "Kushiyaki Meat Man",
-          "date": "2026-12-31",
-          "cost": null,
-          "url": "https://teyandei.com/en/?page_id=18756",
-          "photo": {
-            "src": "https://teyandei.com/wp-content/uploads/2023/12/1M6A0035-2000x1100.jpg",
-            "source": "https://teyandei.com/en/?page_id=18756",
-            "credit": "Basics / Kushiyaki Meat Man",
-            "alt": "Kushiyaki Meat Man Shibuya",
-            "verifiedOn": "2026-10-02",
-            "rights": "Provider-owned photo; republication permission not verified."
-          }
         }
       ],
       "notes": "",
-      "transportToNext": null
+      "transportToNext": {
+        "mode": "stay",
+        "notes": "Hotellbyte i Tokyo till APA Hotel Ningyocho Ekihigashi."
+      },
+      "mapScenes": [
+        {
+          "date": "2026-12-31",
+          "scene": "newyear",
+          "title": "Nyårskväll vid Zōjō-ji"
+        }
+      ]
     },
     {
-      "id": "january-tbd",
-      "city": "TBD",
+      "id": "tokyo-ningyocho",
+      "city": "Tokyo",
       "startDate": "2027-01-01",
       "endDate": "2027-01-04",
-      "label": "To be decided",
-      "status": "pending",
-      "coordinates": null,
-      "hotel": {
-        "name": "TBD",
-        "cost": null,
-        "address": "",
-        "url": "",
-        "photo": null
+      "label": "Ningyocho",
+      "status": "confirmed",
+      "coordinates": {
+        "longitude": 139.7825,
+        "latitude": 35.6875
       },
-      "sceneImage": null,
+      "hotel": {
+        "name": "APA Hotel Ningyocho Ekihigashi",
+        "address": "2-11 Nihonbashi Tomizawacho, Chuo-ku, Tokyo",
+        "cost": 35820,
+        "costCurrency": "JPY",
+        "paymentStatus": "paid",
+        "checkIn": "15:00",
+        "checkOut": "10:00",
+        "photo": {
+          "src": "assets/hotel-ningyocho.webp",
+          "alt": "Entrén till APA Hotel Ningyocho Ekihigashi i Tokyo",
+          "credit": "APA Group",
+          "source": "https://prtimes.jp/a/?f=d18265-20200327-6378.pdf"
+        },
+        "url": "https://www3.apahotel.com/hotel/syutoken/tokyo/ningyocho-ekihigashi/"
+      },
+      "sceneImage": {
+        "src": "assets/anime-tokyo-v3.png",
+        "alt": "Illustration of Tokyo Tower, unmistakable red-and-white tower, rises over a few simplified low city rooftops. Soft blue sky, two or three rounded clouds, quiet peach winter afternoon light. The tower is the clear main subject, its lattice simplified into sparse linework."
+      },
       "activities": [
         {
           "name": "Akihabara maid cafe",
@@ -988,7 +1234,7 @@
           "name": "Koenji Kita",
           "date": "2027-01-01",
           "cost": null,
-          "notes": "Itinerary describes it as No. 8 coolest neighborhood in 2026; ranking not independently verified.",
+          "notes": "Promenad i Koenji Kita.",
           "url": "https://www.gotokyo.org/en/destinations/western-tokyo/koenji/index.html",
           "photo": {
             "src": "https://www.gotokyo.org/en/destinations/western-tokyo/koenji/images/main.jpg",
@@ -1000,34 +1246,47 @@
           }
         },
         {
-          "name": "Kawagoe or Kamakura",
           "date": "2027-01-02",
+          "name": "Skidutflykt till Yuzawa",
           "cost": null,
-          "notes": "Alternative day trips; destination undecided.",
+          "notes": "Gustaf, Rebecca, Petter och Tam åker buss från Tokyo, åker skidor tillsammans och tar bussen tillbaka samma dag.",
+          "excursion": {
+            "city": "Yuzawa",
+            "coordinates": {
+              "longitude": 138.8174,
+              "latitude": 36.934
+            },
+            "outbound": {
+              "mode": "bus"
+            },
+            "inbound": {
+              "mode": "bus"
+            },
+            "sceneImage": {
+              "src": "assets/winter-ski.jpg",
+              "alt": "Röda skidor i snön framför bergen i Yuzawa."
+            },
+            "highlight": "Vi åker skidor tillsammans i Yuzawa.",
+            "returnHighlight": "Tillbaka i Tokyo för middag och karaoke med Petter och Tam den 3 januari."
+          }
+        },
+        {
+          "name": "Dagsutflykt till Kawagoe",
+          "date": "2027-01-03",
+          "cost": null,
+          "notes": "",
           "url": "https://koedo.or.jp/",
-          "websiteLabel": "Kawagoe tourism — one possible day trip",
           "photo": {
             "src": "https://koedo.or.jp/wp-content/uploads/8424ca1cff5830a6b57e5d8bb83c5ace-2080x1224.jpg",
             "source": "https://koedo.or.jp/",
             "credit": "Koedo Kawagoe Tourist Association",
-            "alt": "Kawagoe — one possible day trip",
+            "alt": "Kawagoe",
             "verifiedOn": "2026-10-02",
             "rights": "Provider-owned photo; republication permission not verified."
-          },
-          "links": [
-            {
-              "label": "Kamakura tourism — alternative",
-              "url": "https://visit.trip-kamakura.com/"
-            }
-          ]
+          }
         },
         {
-          "name": "Free day — plans TBD",
-          "date": "2027-01-03",
-          "cost": null
-        },
-        {
-          "name": "Flight NH5853 — HND to FRA",
+          "name": "Hemresa till Sverige via Frankfurt",
           "date": "2027-01-04",
           "cost": null,
           "time": "12:35",
@@ -1035,7 +1294,7 @@
           "flightNumber": "NH5853",
           "departureAirport": "HND",
           "arrivalAirport": "FRA",
-          "notes": "12:35 Haneda departure; 19:00 Frankfurt arrival, as supplied. Times are local to each airport; flight details not independently verified."
+          "notes": "NH5853 från Tokyo Haneda kl. 12.35 till Frankfurt kl. 19.00 lokal tid. Därefter vidare till Sverige."
         }
       ],
       "restaurants": [
@@ -1055,12 +1314,171 @@
             "rights": "Provider-owned photo; republication permission not verified."
           },
           "websiteLabel": "Local venue listing"
+        },
+        {
+          "date": "2027-01-03",
+          "name": "Middag och karaoke med Petter och Tam",
+          "cost": null,
+          "notes": "Efter utflykten till Kawagoe sjunger vi karaoke tillsammans i Tokyo."
         }
       ],
-      "notes": "January 1–4 accommodation and map destination still TBD. Tokyo-area plans recorded from the itinerary; no hotel or map pin invented.",
-      "transportToNext": null
+      "notes": "Tokyo är bas för dagsutflykterna till Yuzawa och Kawagoe. Vi träffar Petter och Tam i Tokyo under resans sista dagar.",
+      "transportToNext": null,
+      "highlight": "Vi träffar Petter och Tam i Tokyo.",
+      "visitingFriends": [
+        "Petter",
+        "Tam"
+      ],
+      "mapScenes": [
+        {
+          "date": "2027-01-01",
+          "scene": "friends",
+          "title": "Petter och Tam i Tokyo"
+        },
+        {
+          "date": "2027-01-03",
+          "scene": "kawagoe",
+          "title": "Längs de gamla husen i Kawagoe"
+        },
+        {
+          "date": "2027-01-03",
+          "scene": "karaoke",
+          "title": "Karaoke med Petter och Tam"
+        },
+        {
+          "date": "2027-01-04",
+          "scene": "haneda",
+          "title": "Från Japan hem till Sverige"
+        }
+      ]
     }
   ],
-  "sourceNotes": "Enriched from the user's itinerary. Dates are December 2026–January 2027. Costs remain in their original currencies, no exchange-rate conversion. All times and booking details supplied by the user; venue opening dates/hours not independently verified.",
-  "mediaRevision": 1
+  "sourceNotes": "Resplan uppdaterad 27 november 2026. Beloppen anges i ursprungsvaluta.",
+  "mediaRevision": 1,
+  "revision": "2026-11-27-hongkong",
+  "foodIdeas": [
+    {
+      "group": "Omakase",
+      "name": "Kashiwaya Osaka Senriyama",
+      "url": "https://guide.michelin.com/se/en/osaka-region/osaka/restaurant/kashiwaya-osaka-senriyama"
+    },
+    {
+      "group": "Omakase",
+      "name": "Kagurazaka Ishikawa",
+      "url": "https://guide.michelin.com/se/en/tokyo-region/tokyo/restaurant/kagurazaka-ishikawa"
+    },
+    {
+      "group": "Omakase",
+      "name": "Myojaku",
+      "url": "https://guide.michelin.com/se/en/tokyo-region/tokyo/restaurant/myojaku"
+    },
+    {
+      "group": "Omakase",
+      "name": "Nishiazabu Sushi Shin",
+      "url": "https://guide.michelin.com/hk/zh_HK/tokyo-region/tokyo/restaurant/nishiazabu-sushi-shin"
+    },
+    {
+      "group": "Att prova",
+      "name": "10-yen coin"
+    },
+    {
+      "group": "Att prova",
+      "name": "551 Bao"
+    },
+    {
+      "group": "Osaka",
+      "name": "Takoyaki på Dōtonbori"
+    },
+    {
+      "group": "Osaka",
+      "name": "Färsk mochi"
+    },
+    {
+      "group": "Osaka",
+      "name": "Halstrad blåfenad tonfisk"
+    },
+    {
+      "group": "Tokyo",
+      "name": "Okonomiyaki kare pan hos Giraffa Pan"
+    },
+    {
+      "group": "Tokyo",
+      "name": "Mjukglass på Hokkaidomjölk"
+    },
+    {
+      "group": "Tokyo",
+      "name": "Egg sando från Meatbox"
+    }
+  ],
+  "party": [
+    {
+      "label": "Gustaf",
+      "portrait": "assets/winter-guest.jpg"
+    },
+    {
+      "label": "Rebecca",
+      "portrait": "assets/winter-partner.jpg"
+    },
+    {
+      "label": "Mamma",
+      "portrait": "assets/winter-mother.jpg",
+      "returnDate": "2026-12-21",
+      "returnTo": "Hongkong"
+    }
+  ],
+  "postcards": [
+    {
+      "stopId": "tokyo-ginza",
+      "date": "2026-12-17",
+      "kind": "arrival",
+      "title": "Sverige → Hongkong → Tokyo",
+      "caption": "Gustaf och Rebecca flyger från Sverige till Hongkong. Där möter de Mamma och alla tre fortsätter till Tokyo. Landning på Narita den 17 december kl. 15.10.",
+      "origin": "Sverige",
+      "joiningInHongkong": [
+        "Mamma"
+      ]
+    },
+    {
+      "stopId": "osaka",
+      "date": "2026-12-21",
+      "kind": "farewell",
+      "title": "Vi ses, Mamma!",
+      "caption": "Från Tokyo flyger Mamma hem till Hongkong. Gustaf och Rebecca vinkar från planet till Osaka."
+    },
+    {
+      "stopId": "kyoto",
+      "date": "2026-12-25",
+      "kind": "christmas",
+      "title": "Julkyckling i Kyoto",
+      "caption": "Kimono, marknad vid Kitano Tenmangū och KFC på juldagen."
+    },
+    {
+      "stopId": "takamatsu",
+      "date": "2026-12-28",
+      "kind": "ferry",
+      "title": "Över Seto med färjan",
+      "caption": "Vi lämnar Kobe kl. 11.20 och kommer fram till Takamatsu kl. 16.05."
+    },
+    {
+      "stopId": "tokyo-onarimon",
+      "date": "2026-12-31",
+      "kind": "temple",
+      "title": "Nyår vid Zōjō-ji",
+      "caption": "Kl. 20.00 går vi till templet i Tokyo för att fira årets sista kväll."
+    },
+    {
+      "stopId": "tokyo-ningyocho",
+      "date": "2027-01-02",
+      "kind": "ski",
+      "title": "Skiddag i Yuzawa",
+      "caption": "Gustaf och Rebecca tar bussen till Yuzawa med Petter och Tam. Efter en dag på skidor tar alla fyra bussen tillbaka till Tokyo."
+    },
+    {
+      "stopId": "tokyo-ningyocho",
+      "kind": "departure",
+      "date": "2027-01-04",
+      "title": "Japan → Sverige",
+      "caption": "Gustaf och Rebecca flyger hem till Sverige via Frankfurt. Första flyget går från Haneda i Tokyo kl. 12.35."
+    }
+  ]
 }
