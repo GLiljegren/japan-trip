@@ -444,7 +444,7 @@ window.addEventListener('japan-show-scene',event=>scrollToPosition(event.detail)
 function journeyLinks() {
   return {resstart:0,mamma:timeline.scenePosition('hongkong-family') ?? timeline.scenePosition('hongkong'),'cha-chaan-teng':timeline.scenePosition('cha-chaan-teng'),hongkongsmiddag:timeline.scenePosition('hongkong-dinner'),familjetraff:timeline.scenePosition('hongkong-family'),'petter-och-tam':timeline.scenePosition('friends'),
     'hej-da-mamma':timeline.scenePosition('narita-goodbye'),'hej-da-petter-och-tam':timeline.scenePosition('haneda-goodbye'),'jul-i-kyoto':timeline.scenePosition('christmas'),
-    'nyar-vid-zojoji':timeline.scenePosition('newyear'),
+    'nyar-vid-zojoji':timeline.scenePosition('newyear'),kobe:timeline.scenePosition('wagyu'),
     narita:timeline.farewellPosition,haneda:timeline.liftPosition,takamatsu:timeline.scenePosition('harbour'),nara:timeline.scenePosition('deer'),skidbussen:timeline.skiPosition,hemresan:timeline.homePosition,avskedet:timeline.farewellPosition};
 }
 function openJourneyLink() {

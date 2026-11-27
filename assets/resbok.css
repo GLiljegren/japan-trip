@@ -142,6 +142,11 @@ body:has(#resbok[open]) {overflow:hidden}
 
 #journey {position:relative}
 .journey-anchor {position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+.timeline-head {position:relative;align-items:center}
+.jump-start {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;min-height:27px;padding:0 11px;border:1px solid #e9dfc5;border-radius:20px;background:#f7f0df;color:#21463d;font:600 12px/1 'Work Sans',sans-serif;letter-spacing:normal;text-decoration:none;white-space:nowrap}
+.jump-start::before {content:'';position:absolute;inset:-7px 0}
+.jump-start:hover {background:#fff9ea}
+.jump-start:focus-visible {outline:2px solid white;outline-offset:3px}
 
 #camera .route-base {stroke-width:calc(1.25px * var(--map-unit,1));stroke-dasharray:calc(.5px * var(--map-unit,1)) calc(4px * var(--map-unit,1))}
 #camera .route-drawn {stroke-width:calc(1.4px * var(--map-unit,1))}

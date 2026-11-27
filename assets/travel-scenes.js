@@ -10,6 +10,7 @@
   const turn=Math.PI*2;
   const stages=new Image(), poses=new Image(), walkers=new Image();
   const hongkongSprites=new Image(),winterMother=new Image(),christmasProps=new Image(),templeBell=new Image();
+  const wagyuDiners=new Image();
   const sources=[[stages,'travel-stages.webp'],[poses,'travel-poses.webp'],[walkers,'ski-friends.webp'],[winterMother,'mamma-japan.webp']];
   let chapters=[],trip,ready=false;
   function stamp(image,index,w,h,x,y,width,height,angle=0) {
@@ -79,6 +80,9 @@
       const localFrame=lightClothes ? JapanHongkongScenes.frame(slot,pose===4 || pose===5 || pose==='dining') : null;
       if(localFrame!=null) {
         if(hongkongSprites.naturalWidth)stamp(hongkongSprites,localFrame,160,160,x,y,size,size,tilt);
+      } else if(pose==='wagyu') {
+        if(wagyuDiners.naturalWidth) stamp(wagyuDiners,slot,192,192,x,y,size,size,tilt);
+        else stamp(walkers,slot,160,160,x,y,size,size,tilt);
       } else if(slot===4) {
         const motherPose=pose===2 ? 2 : pose===6 ? 1 : 0;
         stamp(winterMother,motherPose,160,160,x,y,size*1.08,size*1.08,tilt);
@@ -133,10 +137,11 @@
       actor(p,-34+i*49,49,52-4*bend,.32*bend);
     });
   }
-  function diners(cast,t) {
+  function diners(cast,t,meal) {
     cast.forEach((p,i)=>{
       const bite=.5+.5*Math.sin(turn*(t*1.6+i*.28));
-      actor(p,(i-(cast.length-1)/2)*48,50+2*bite,54,.07*bite,p.slot<2 ? 4+p.slot : null);
+      const pose=p.slot<2 ? meal ?? (4+p.slot) : null;
+      actor(p,(i-(cast.length-1)/2)*48,50+2*bite,pose==='wagyu'?64:54,.07*bite,pose);
     });
   }
   function arrival(cast,t) {
@@ -264,7 +269,7 @@
       actor(person,host?54:-75+i*38+17*smooth(t),43+i%2*5,54);
     })],narita:[14,landing],ginza:[0,arrival],ramen:[12,diners],onsen:[1,bathe],shinjuku:[12,walk],fuji:[2,photo],
     surprise:[3,surprise],streetfood:[3,streetfood],kyoto:[4,bow],christmas:[4,christmas],
-    deer:[null,deer],wagyu:[6,(c,t)=>{diners(c,t);steam(4,8,t);}],harbour:[15,walk],
+    deer:[null,deer],wagyu:[6,(c,t)=>{diners(c,t,'wagyu');steam(4,8,t);}],harbour:[15,walk],
     reading:[7,read],udon:[7,(c,t)=>{diners(c,t);steam(0,17,t);}],ueno:[8,walk],
     'narita-goodbye':[14,(cast,t)=>cast.forEach((person,i)=>{
       const apart=6*smooth(t);
@@ -286,6 +291,9 @@
     }
     if(!templeBell.src && chapters.some(c=>c.moments.some(m=>m.scene==='newyear'))) {
       templeBell.onload=redraw;templeBell.src='assets/zojoji-bell.webp';
+    }
+    if(!wagyuDiners.src && chapters.some(c=>c.moments.some(m=>m.scene==='wagyu'))) {
+      wagyuDiners.onload=redraw;wagyuDiners.src='assets/kobe-wagyu.webp';
     }
     const loaded=()=>{ready=sources.every(([im])=>im.complete && im.naturalWidth);redraw();};
     for(const [im,file] of sources) {im.onload=loaded;if(!im.src) im.src='assets/'+file;}
